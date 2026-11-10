@@ -542,12 +542,12 @@ safe('tiltCards', () => {
   });
 });
 
-/* ─────────────────────────────  Save the Date: tear-off wall calendar  ─────────────────────────────
-   Builds October + November 2026 from CONFIG. The October sheet peels off and drops away, the wedding
-   days get circled in marker (drawn on), days already past are crossed out, and "N days to go" counts down. */
+/* ─────────────────────────────  Save the Date: wall calendar  ─────────────────────────────
+   Builds the wedding month from CONFIG. It is on screen from the first moment (one page, one photo), then the wedding
+   days get circled in marker (drawn on); days already past are crossed out, and "N days to go" counts down. */
 safe('saveTheDate', () => {
   const card = $('#calCard'); if (!card) return;
-  const grid = $('#calGrid'), gridPrev = $('#calGridPrev'), wrap = $('#calGridWrap'), mark = $('#calMark'), sheet = $('#calSheet');
+  const grid = $('#calGrid'), wrap = $('#calGridWrap'), mark = $('#calMark');
   const count = $('#calCount'), note = $('#calNote'), icsBtn = $('#icsBtn');
 
   const [Y, MO, D2] = CONFIG.weddingStart.slice(0, 10).split('-').map(Number);   // wedding month (1-based) + Muhurtha day
@@ -569,12 +569,10 @@ safe('saveTheDate', () => {
       if (markHot && hot.has(d)) { c.classList.add('hot'); c.dataset.d = d; }
       host.appendChild(c);
     }
-    const total = Math.max(35, Math.ceil((first + days) / 7) * 7);          // both months render 5 weeks, so the sheet matches the page
+    const total = Math.max(35, Math.ceil((first + days) / 7) * 7);          // always at least 5 weeks, so the page height never jumps
     for (let i = first + days; i < total; i++) host.appendChild(cell('d pad'));
   }
   fill(grid, Y, MO - 1, true);
-  const prev = new Date(Y, MO - 2, 1);
-  fill(gridPrev, prev.getFullYear(), prev.getMonth(), false);
 
   // weekday letters + "N days to go" follow the language
   const relang = () => {
@@ -619,8 +617,7 @@ safe('saveTheDate', () => {
   addEventListener('resize', remeasure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
 
-  if (!fx) return;                                           // reduced motion / no library: November is simply shown, circled
-  card.classList.add('armed');                               // show the October sheet on top
+  if (!fx) return;                                           // reduced motion / no library: the dates are simply shown, circled
   const draw = () => {
     // numeric animate + manual style: Motion writes SVG stroke attributes itself, which would lose to the inline start-state
     paths.forEach((p, i) => animate(0, 1, { duration: .9, delay: i * .25, ease: [.5, 0, .2, 1], onUpdate: v => { p.style.strokeDashoffset = String(p._L * (1 - v)); } }));
@@ -630,13 +627,7 @@ safe('saveTheDate', () => {
   inView(card, () => {
     if (played) return; played = true;
     placeMark(true);
-    setTimeout(() => {
-      // 1) peel up from the binding   2) let go: it drops away, turning and fading
-      animate(sheet, { rotateX: [0, -72] }, { duration: .85, ease: [.4, 0, .2, 1] }).then(() => {
-        animate(sheet, { rotateX: [-72, -125], y: [0, 480], rotateZ: [0, -14], opacity: [1, 0] }, { duration: 1.05, ease: [.5, 0, 1, .55] })
-          .then(() => { sheet.hidden = true; draw(); });
-      });
-    }, 750);
+    setTimeout(draw, 650);                                   // the calendar is already showing; then the marker circles the dates
   }, { amount: .55 });
 });
 

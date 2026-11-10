@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════
-   SAVE THE DATE — a tear-off wall calendar. The October sheet peels away to reveal November,
-   the wedding days get circled in marker, and days already gone are crossed off.
+   SAVE THE DATE — a hanging wall calendar showing the wedding month: the wedding days get circled
+   in marker, and days already gone are crossed off.
    ═══════════════════════════════════════════════════ */
 .cal-sec{padding-bottom:clamp(60px,9vw,110px)}
 .cal-wrap{justify-items:center;padding-top:62px}
@@ -15,11 +15,11 @@
 .cal-rings i{display:block;width:14px;height:34px;border-radius:8px;border:3px solid;border-color:#F3DC92 #B88F2E #8A6A1F #D9B04A;
   box-shadow:0 3px 4px rgba(80,50,10,.35),inset 0 0 0 1px rgba(255,255,255,.35)}
 
-/* paper: the stationary page, a couple of pages stacked beneath it for thickness */
+/* paper: the month page, a couple of pages stacked beneath it for thickness */
 .cal::before,.cal::after{content:'';position:absolute;border-radius:12px;background:#EBDDBC;border:1px solid var(--gold-a45);pointer-events:none}
 .cal::before{inset:5px -2px -6px;transform:translateZ(-5px)}
 .cal::after{inset:9px -4px -11px;transform:translateZ(-10px);background:#DFCDA5}
-.cal-page,.cal-face{
+.cal-page{
   position:relative;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;
   background:linear-gradient(180deg,#FFFFFB 0%,#FBF2DF 100%);border:1px solid var(--gold-a45);
 }
@@ -52,15 +52,6 @@ body.lang-kn .dow{letter-spacing:0;font-size:.82rem}
 .cal-legend .n{font-size:1.25rem;font-weight:700;color:var(--maroon);text-align:center}
 .cal-legend .nm{font-weight:600}
 .cal-legend em{font-size:.92rem;color:var(--text-3);font-style:normal;white-space:nowrap}
-
-/* the October sheet: hinged at the binding, hidden unless the script arms it (so no-JS shows November) */
-.cal-sheet{position:absolute;inset:0;z-index:3;display:none;transform-origin:50% 0;transform-style:preserve-3d}
-.cal.armed .cal-sheet{display:block}
-.cal-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.cal-front{box-shadow:0 22px 40px -14px rgba(90,50,10,.5)}
-.cal-back{transform:rotateX(180deg);background:linear-gradient(0deg,#F1E3C2,#FBF3E0)}
-.cal-notes{flex:1 1 auto;margin:6px clamp(12px,4vw,18px) 16px;border-radius:4px;
-  background:repeating-linear-gradient(transparent 0 25px,rgba(169,131,42,.3) 25px 26px)}
 
 /* actions */
 .cal-actions{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
