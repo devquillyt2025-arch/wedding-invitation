@@ -30,7 +30,9 @@
 @keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
 
 .h-hills{position:absolute;left:0;right:0;bottom:0;height:clamp(240px,46vh,440px);pointer-events:none}
-.hill{position:absolute;left:-3%;bottom:0;width:106%;display:block;will-change:transform}
+/* The drawings use "slice", which zooms them on wide screens; overflow:visible lets palms and gopurams rise past the
+   layer's box instead of being sliced flat along its top edge (the hero's own overflow:hidden still bounds everything) */
+.hill{position:absolute;left:-3%;bottom:0;width:106%;display:block;overflow:visible;will-change:transform}
 .hill.far{height:100%}
 .hill.mid{height:80%}
 .hill.near{height:56%}
