@@ -9,6 +9,29 @@
 <meta name="theme-color" content="#F6D9D0">
 <meta name="color-scheme" content="light">
 
+<script>/* ═══ Fresh start ═══
+   Every load or refresh begins at the very top, with the intro and all the scroll animations playing again.
+   Browsers otherwise restore the old scroll position on refresh and jump to a #section left in the address bar,
+   so the intro would open onto a half-finished page. (Coming back through the back/forward cache is untouched.) */
+(function () {
+  var root = document.documentElement, moved = false;
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  function top() {
+    if (moved) return;                                  // never yank a guest who has already started scrolling
+    var keep = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';                 // the page smooth-scrolls by default; this must be a jump
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = keep;
+  }
+  top();
+  document.addEventListener('DOMContentLoaded', top);
+  window.addEventListener('load', top);
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { moved = true; }, { capture: true, passive: true, once: true });
+  });
+})();</script>
+
 <!-- ═══ WhatsApp / social link preview ═══
      Previews only appear when this file is hosted at a public URL (GitHub Pages, Netlify, Vercel, etc.).
      og:image must be an absolute URL to a JPG/PNG, ideally 1200×630. -->
