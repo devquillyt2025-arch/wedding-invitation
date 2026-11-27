@@ -5,18 +5,20 @@
    CONFIG
    ══════════════════════════════════════════════════════════════ */
 const CONFIG = {
-  weddingStart: '2026-11-19T09:30:00+05:30', /* Dhaaraa Muhurtha, IST — countdown target */
-  weddingHours: 1,                           /* muhurtha 9:30–10:30 → calendar event length */
-  whatsapp: '918951813296',                  /* country code + number, digits only */
-  calendarTitle: 'Nitin & Amulya — Dhaaraa Muhurtha',
-  calendarPlace: 'Madhava Mangala Samudaya Bhavana, Near Delhi World School, Malligenahalli, Sagara Road, Shivamogga',
-  /* Save-the-Date calendar. The invitation gives no end time for the Reception, so 7:30–9:30 PM is assumed. */
-  receptionStart: '2026-11-18T19:30:00+05:30',
-  receptionHours: 2,
-  receptionTitle: 'Nitin & Amulya — Reception',
-  siteUrl: 'https://nitin-weds-amulya.vercel.app/',
+  weddingStart: '2026-12-13T05:00:00+05:30', /* Muhurtham (Brahmi Lagna), IST — countdown target */
+  weddingHours: 0.75,                        /* 5:00–5:45 AM → 45 min calendar event length */
+  whatsapp: '',                              /* optional: country code + number, digits only (e.g. '9198XXXXXXXX') */
+  calendarTitle: 'Karthik & Parvathi — Muhurtham',
+  calendarPlace: 'Shubha Sapthagiri Kalyana Mantapa, Katamanallur Gate, National Highway, Hoskote - Bangalore Road, Bangalore - 560049',
+  muhurthaDetails: 'Muhurtham (Brahmi Lagna), 5:00 AM – 5:45 AM',
+  /* Save-the-Date calendar. The invitation says 6:30 p.m. Onwards, so 6:30–9:30 PM is assumed. */
+  receptionStart: '2026-12-12T18:30:00+05:30',
+  receptionHours: 3,
+  receptionTitle: 'Karthik & Parvathi — Reception',
+  receptionDetails: 'Reception, 6:30 PM Onwards',
+  siteUrl: 'https://karthik-weds-parvathi.vercel.app/',
   /* Path/URL to the MP3; leave empty to use the built-in synthesised instrumental. */
-  musicUrl: 'Madarangi-Kannada.mp3'          /* must sit in the same folder as this HTML file */
+  musicUrl: 'Mangalyam-Tantunanena.mp3'          /* must sit in the same folder as this HTML file */
 };
 
 /* ══════════════════════════════════════════════════════════════
@@ -28,11 +30,11 @@ const I18N = {
     skipLink: 'Skip to invitation',
     envInvited: 'You are cordially invited',
     envTap: 'Tap the seal to open',
-    heroPre: 'With the blessings of Late Smt. Gangamma & Late Sri Muttaiah',
-    heroPost: 'A warm invitation to you and your family',
-    heroDay: 'Nov',
+    heroPre: 'With the blessings of Late Smt. Pillamma & Late Sri Muniyappa',
+    heroPost: 'I warmly invite you to share in a celebration of love',
+    heroDay: 'Dec',
     heroMonth: '2026',
-    heroVenue: 'Madhava Mangala Samudaya Bhavana, Shivamogga',
+    heroVenue: 'Shubha Sapthagiri Kalyana Mantapa, Bangalore',
     cdDays: 'Days', cdHours: 'Hours', cdMins: 'Mins', cdSecs: 'Secs',
     cdDone: 'Thank you for celebrating with us',
     scrollCue: 'Scroll',
@@ -41,25 +43,24 @@ const I18N = {
     verseBy: '— Rashtrakavi Kuvempu',
 
     coupleEyebrow: 'Two souls, one journey',
-    couplePoem: 'As two hearts become one,\nand two families unite in this joyous celebration,\nas we walk together through the seven steps of the Saptapadi —\nmay your blessings be with us on our new journey.',
+    couplePoem: 'Please join us in wishing the beginning of our new life together.\nYour presence and blessings will make our special day even more memorable.',
     groomRole: 'The Groom',
     brideRole: 'The Bride',
-    groomAlt: 'Portrait of Nitin, the groom',
-    brideAlt: 'Portrait of Amulya, the bride',
-    groomBio: 'B.E. Computer Science',
-    brideBio: 'B.E. Civil Engineering',
-    groomParents: 'Eldest son of Smt. Yashoda & Sri Venkatesh (Ex-BSF), Mysuru',
-    brideParents: 'Eldest daughter of Smt. Sridevi & Sri Sharanappa Olekara (Retd. Agriculture Officer, Dept. of Agriculture), Shivamogga',
+    groomAlt: 'Portrait placeholder for Karthik, the groom',
+    brideAlt: 'Portrait placeholder for Parvathi, the bride',
+    groomBio: 'B.E.',
+    brideBio: 'B.Com',
+    groomParents: 'Son of Smt. Kamala & Sri Muniraju, A.K.G. Colony, 1st Main Road, Channasandra, Kadugodi Post, Bangalore - 560 067',
+    brideParents: 'Daughter of Smt. Varalakshmi R. & Sri Narasimha C., # 129/2, Cauvery Nagar, Hadasahalli Cross, Varthur Post, Bangalore - 560087',
 
     eventsEyebrow: 'Join us for',
-    rcDate: 'Wednesday, 18 November 2026', rcTime: '7:30 PM',
-    muDate: 'Thursday, 19 November 2026', muTime: '9:30 AM – 10:30 AM', muLagna: 'Dhanur Lagna',
-    muNote: 'Parabhava Samvatsara · Dakshinayana · Sharad Ritu · Kartika Masa · Shukla Paksha Dashami',
-    evVenue: 'Madhava Mangala Samudaya Bhavana, Shivamogga',
+    rcDate: 'Saturday, 12 December 2026', rcTime: '6:30 PM Onwards',
+    muDate: 'Sunday, 13 December 2026', muTime: '5:00 AM – 5:45 AM', muLagna: 'Brahmi Lagna',
+    evVenue: 'Shubha Sapthagiri Kalyana Mantapa, Bangalore',
 
     venueEyebrow: 'Where hearts unite',
-    venueAddr: 'Near Delhi World School, Malligenahalli, Sagara Road, Shivamogga',
-    venueNote: 'Reception & Muhurtha both at this venue',
+    venueAddr: 'Katamanallur Gate, National Highway, Hoskote - Bangalore Road, Bangalore - 560049',
+    venueNote: 'Reception & Muhurtham both at this venue',
     mapsBtn: 'Open in Google Maps',
     calBtn: 'Add to Calendar',
 
@@ -67,10 +68,10 @@ const I18N = {
     galleryHint: 'Swipe or tap a photo',
     galPrev: 'Previous photo', galNext: 'Next photo', lbClose: 'Close',
 
-    rsvpEyebrow: 'Kindly respond',
-    rsvpText: "On this auspicious occasion, we lovingly invite you and your family to attend our children's wedding, bless the newly-wed couple and shower them with your blessings.",
+    rsvpEyebrow: 'Warmly awaiting your presence',
+    rsvpText: 'Your presence and blessings will make our special day even more memorable. We warmly invite you and your family to share in this celebration of love.',
     rsvpBtn: 'RSVP on WhatsApp',
-    rsvpMsg: "Namaste! I'd be delighted to attend Nitin & Amulya's wedding (Reception on 18 Nov, Muhurtha on 19 Nov 2026).\nName: \nNumber of guests: ",
+    rsvpMsg: "Namaste! I'd be delighted to attend Karthik & Parvathi's wedding (Reception on 12 Dec, Muhurtham on 13 Dec 2026).\nName: \nNumber of guests: ",
 
     familiesEyebrow: 'With love from both families',
     groomSide: "Groom's family",
@@ -78,10 +79,10 @@ const I18N = {
     wishersTitle: 'Wishing for your joyful arrival',
 
     footerNote: 'Your arrival is the only gift we wish for. Your presence is our joy.',
-    footerAddr: 'Malenada Nilaya, Sri Mahalakshmi Drushti Enclave, J.P. Nagar, Mysuru',
+    footerAddr: 'A.K.G. Colony, 1st Main Road, Channasandra, Kadugodi Post, Bangalore - 560 067',
     calEyebrow: 'Mark your calendar',
-    calAria: 'Calendar for November 2026 with 18 and 19 November marked',
-    calNov: 'November',
+    calAria: 'Calendar for December 2026 with 12 and 13 December marked',
+    calNov: 'December',
     calDow: 'S,M,T,W,T,F,S',
     daysToGo: '{n} days to go', daysToGoOne: '1 day to go',
     saveBtn: 'Save the Date',
@@ -96,11 +97,11 @@ const I18N = {
     skipLink: 'ಆಹ್ವಾನಕ್ಕೆ ನೇರವಾಗಿ ಹೋಗಿ',
     envInvited: 'ನಿಮಗೆ ಆದರದ ಆಹ್ವಾನ',
     envTap: 'ತೆರೆಯಲು ಮುದ್ರೆಯನ್ನು ಸ್ಪರ್ಶಿಸಿ',
-    heroPre: 'ದಿ॥ ಶ್ರೀಮತಿ ಗಂಗಮ್ಮ ಮತ್ತು ದಿ॥ ಶ್ರೀ ಮುತ್ತಯ್ಯ ಇವರ ಕೃಪಾಶೀರ್ವಾದಗಳೊಂದಿಗೆ',
-    heroPost: 'ನಿಮಗೂ ಮತ್ತು ನಿಮ್ಮ ಕುಟುಂಬದವರಿಗೂ ಆತ್ಮೀಯ ಆಹ್ವಾನ',
-    heroDay: 'ನವೆಂಬರ್',
+    heroPre: 'ದಿ॥ ಶ್ರೀಮತಿ ಪಿಳ್ಳಮ್ಮ ಮತ್ತು ದಿ॥ ಶ್ರೀ ಮುನಿಯಪ್ಪ ಇವರ ಕೃಪಾಶೀರ್ವಾದಗಳೊಂದಿಗೆ',
+    heroPost: 'ನಿಮಗೂ ಮತ್ತು ನಿಮ್ಮ ಕುಟುಂಬದವರಿಗೂ ಪ್ರೀತಿಯ ಆಮಂತ್ರಣ',
+    heroDay: 'ಡಿಸೆಂಬರ್',
     heroMonth: '2026',
-    heroVenue: 'ಮಾಧವ ಮಂಗಲ ಸಮುದಾಯ ಭವನ, ಶಿವಮೊಗ್ಗ',
+    heroVenue: 'ಶುಭ ಸಪ್ತಗಿರಿ ಕಲ್ಯಾಣ ಮಂಟಪ, ಬೆಂಗಳೂರು',
     cdDays: 'ದಿನ', cdHours: 'ಗಂಟೆ', cdMins: 'ನಿಮಿಷ', cdSecs: 'ಸೆಕೆಂಡು',
     cdDone: 'ನಮ್ಮೊಂದಿಗೆ ಸಂಭ್ರಮಿಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು',
     scrollCue: 'ಮುಂದೆ',
@@ -109,25 +110,24 @@ const I18N = {
     verseBy: '— ರಾಷ್ಟ್ರಕವಿ ಕುವೆಂಪು',
 
     coupleEyebrow: 'ಎರಡು ಮನಸ್ಸು, ಒಂದೇ ಪಯಣ',
-    couplePoem: 'ಎರಡು ಮನಸುಗಳು ಒಂದಾಗಿ,\nಎರಡು ಕುಟುಂಬಗಳು ಒಂದಾಗುವ ಶುಭ ಸಂಭ್ರಮಕ್ಕೆ\nಹಾಗು ಸಪ್ತಪದಿಯೊಂದಿಗೆ ಜೊತೆಯಾಗಿ ನಡೆಯುವ\nನಮ್ಮ ಹೊಸ ಪಯಣಕ್ಕೆ ನಿಮ್ಮ ಶುಭ ಹಾರೈಕೆ ಇರಲಿ.',
+    couplePoem: 'ನಮ್ಮ ಹೊಸ ಜೀವನದ ಶುಭಾರಂಭಕ್ಕೆ ಹಾರೈಸಲು ದಯವಿಟ್ಟು ನಮ್ಮೊಂದಿಗೆ ಸೇರಿ.\nನಿಮ್ಮ ಉಪಸ್ಥಿತಿ ಮತ್ತು ಆಶೀರ್ವಾದಗಳು ನಮ್ಮ ಈ ವಿಶೇಷ ದಿನವನ್ನು ಇನ್ನಷ್ಟು ಸ್ಮರಣೀಯವಾಗಿಸುತ್ತವೆ.',
     groomRole: 'ವರ',
     brideRole: 'ವಧು',
-    groomAlt: 'ವರ ನಿತಿನ್ ಅವರ ಭಾವಚಿತ್ರ',
-    brideAlt: 'ವಧು ಅಮೂಲ್ಯ ಅವರ ಭಾವಚಿತ್ರ',
-    groomBio: 'ಬಿ.ಇ. (ಕಂಪ್ಯೂಟರ್ ಸೈನ್ಸ್)',
-    brideBio: 'ಬಿ.ಇ. (ಸಿವಿಲ್)',
-    groomParents: 'ಶ್ರೀಮತಿ ಯಶೋದ ಮತ್ತು ಶ್ರೀ ವೆಂಕಟೇಶ್ (ನಿವೃತ್ತ ಬಿ.ಎಸ್.ಎಫ್.), ಮೈಸೂರು ಇವರ ಜ್ಯೇಷ್ಠ ಪುತ್ರ',
-    brideParents: 'ಶ್ರೀಮತಿ ಶ್ರೀದೇವಿ ಮತ್ತು ಶ್ರೀ ಶರಣಪ್ಪ ಓಲೇಕಾರ (ನಿವೃತ್ತ ಕೃಷಿ ಅಧಿಕಾರಿ, ಕೃಷಿ ಇಲಾಖೆ), ಶಿವಮೊಗ್ಗ ಇವರ ಜ್ಯೇಷ್ಠ ಪುತ್ರಿ',
+    groomAlt: 'ವರ ಕಾರ್ತಿಕ್ ಅವರ ಭಾವಚಿತ್ರ',
+    brideAlt: 'ವಧು ಪಾರ್ವತಿ ಅವರ ಭಾವಚಿತ್ರ',
+    groomBio: 'ಬಿ.ಇ.',
+    brideBio: 'ಬಿ.ಕಾಂ',
+    groomParents: 'ಶ್ರೀಮತಿ ಕಮಲ ಮತ್ತು ಶ್ರೀ ಮುನಿರಾಜು, ಎ.ಕೆ.ಜಿ. ಕಾಲೋನಿ, 1ನೇ ಮುಖ್ಯ ರಸ್ತೆ, ಚನ್ನಸಂದ್ರ, ಕಾಡುಗೋಡಿ ಅಂಚೆ, ಬೆಂಗಳೂರು - 560 067 ಇವರ ಪುತ್ರ',
+    brideParents: 'ಶ್ರೀಮತಿ ವರಲಕ್ಷ್ಮಿ ಆರ್. ಮತ್ತು ಶ್ರೀ ನರಸಿಂಹ ಸಿ., # 129/2, ಕಾವೇರಿ ನಗರ, ಹಡಸಹಳ್ಳಿ ಕ್ರಾಸ್, ವರ್ತೂರು ಅಂಚೆ, ಬೆಂಗಳೂರು - 560087 ಇವರ ಪುತ್ರಿ',
 
     eventsEyebrow: 'ನಮ್ಮೊಂದಿಗೆ ಸಂಭ್ರಮಿಸಿ',
-    rcDate: 'ಬುಧವಾರ, 18 ನವೆಂಬರ್ 2026', rcTime: 'ಸಂಜೆ 7:30ಕ್ಕೆ',
-    muDate: 'ಗುರುವಾರ, 19 ನವೆಂಬರ್ 2026', muTime: 'ಬೆಳಿಗ್ಗೆ 9:30 ರಿಂದ 10:30 ರವರೆಗೆ', muLagna: 'ಲಗ್ನ: ಧನುರ್',
-    muNote: 'ಶ್ರೀ ಪರಾಭವನಾಮ ಸಂವತ್ಸರ · ದಕ್ಷಿಣಾಯನ · ಶರದೃತು · ಕಾರ್ತಿಕ ಮಾಸ · ಶುಕ್ಲ ಪಕ್ಷ ದಶಮಿ',
-    evVenue: 'ಮಾಧವ ಮಂಗಲ ಸಮುದಾಯ ಭವನ, ಶಿವಮೊಗ್ಗ',
+    rcDate: 'ಶನಿವಾರ, 12 ಡಿಸೆಂಬರ್ 2026', rcTime: 'ಸಂಜೆ 6:30ರಿಂದ',
+    muDate: 'ಭಾನುವಾರ, 13 ಡಿಸೆಂಬರ್ 2026', muTime: 'ಬೆಳಿಗ್ಗೆ 5:00 ರಿಂದ 5:45 ರವರೆಗೆ', muLagna: 'ಲಗ್ನ: ಬ್ರಾಹ್ಮೀ',
+    evVenue: 'ಶುಭ ಸಪ್ತಗಿರಿ ಕಲ್ಯಾಣ ಮಂಟಪ, ಬೆಂಗಳೂರು',
 
     venueEyebrow: 'ಮನಸುಗಳು ಒಂದಾಗುವ ತಾಣ',
-    venueAddr: 'ಡೆಲ್ಲಿ ವರ್ಲ್ಡ್ ಸ್ಕೂಲ್ ಹತ್ತಿರ, ಮಲ್ಲಿಗೆನಹಳ್ಳಿ, ಸಾಗರ ರಸ್ತೆ, ಶಿವಮೊಗ್ಗ',
-    venueNote: 'ಆರತಕ್ಷತೆ ಮತ್ತು ಧಾರಾಮುಹೂರ್ತ ಎರಡೂ ಇಲ್ಲಿಯೇ',
+    venueAddr: 'ಕಟಮನಲ್ಲೂರು ಗೇಟ್, ರಾಷ್ಟ್ರೀಯ ಹೆದ್ದಾರಿ, ಹೊಸಕೋಟೆ - ಬೆಂಗಳೂರು ರಸ್ತೆ, ಬೆಂಗಳೂರು - 560049',
+    venueNote: 'ಆರತಕ್ಷತೆ ಮತ್ತು ಮುಹೂರ್ತ ಎರಡೂ ಇಲ್ಲಿಯೇ',
     mapsBtn: 'ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ',
     calBtn: 'ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ',
 
@@ -135,10 +135,10 @@ const I18N = {
     galleryHint: 'ಸರಿಸಿ ಅಥವಾ ಚಿತ್ರ ಸ್ಪರ್ಶಿಸಿ',
     galPrev: 'ಹಿಂದಿನ ಚಿತ್ರ', galNext: 'ಮುಂದಿನ ಚಿತ್ರ', lbClose: 'ಮುಚ್ಚಿ',
 
-    rsvpEyebrow: 'ದಯವಿಟ್ಟು ತಿಳಿಸಿ',
-    rsvpText: 'ಈ ಶುಭ ಸಂದರ್ಭದಲ್ಲಿ ನಮ್ಮ ಮಕ್ಕಳ ವಿವಾಹ ಮಹೋತ್ಸವಕ್ಕೆ ತಾವು ಕುಟುಂಬ ಸಮೇತರಾಗಿ ಆಗಮಿಸಿ, ನವಜೋಡಿಗೆ ಶುಭ ಹಾರೈಸಿ, ತಮ್ಮ ಆಶೀರ್ವಾದವನ್ನು ನೀಡಬೇಕೆಂದು ಪ್ರೀತಿಪೂರ್ವಕವಾಗಿ ಆಹ್ವಾನಿಸುತ್ತೇವೆ.',
+    rsvpEyebrow: 'ನಿಮ್ಮ ಆಗಮನಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದ್ದೇವೆ',
+    rsvpText: 'ನಿಮ್ಮ ಉಪಸ್ಥಿತಿ ಮತ್ತು ಆಶೀರ್ವಾದಗಳು ನಮ್ಮ ಈ ಶುಭ ದಿನವನ್ನು ಇನ್ನಷ್ಟು ಸ್ಮರಣೀಯವಾಗಿಸುತ್ತವೆ. ಈ ಪ್ರೀತಿಯ ಸಂಭ್ರಮದಲ್ಲಿ ಭಾಗಿಯಾಗಲು ನಿಮಗೂ ಮತ್ತು ನಿಮ್ಮ ಕುಟುಂಬದವರಿಗೂ ಹೃತ್ಪೂರ್ವಕ ಆಹ್ವಾನ.',
     rsvpBtn: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಉತ್ತರಿಸಿ',
-    rsvpMsg: 'ನಮಸ್ಕಾರ! ನಿತಿನ್ ಮತ್ತು ಅಮೂಲ್ಯ ಅವರ ವಿವಾಹಕ್ಕೆ (18 ನವೆಂಬರ್ ಆರತಕ್ಷತೆ, 19 ನವೆಂಬರ್ 2026 ಧಾರಾಮುಹೂರ್ತ) ಬರಲು ಸಂತೋಷಪಡುತ್ತೇನೆ.\nಹೆಸರು: \nಅತಿಥಿಗಳ ಸಂಖ್ಯೆ: ',
+    rsvpMsg: 'ನಮಸ್ಕಾರ! ಕಾರ್ತಿಕ್ ಮತ್ತು ಪಾರ್ವತಿ ಅವರ ವಿವಾಹಕ್ಕೆ (12 ಡಿಸೆಂಬರ್ ಆರತಕ್ಷತೆ, 13 ಡಿಸೆಂಬರ್ 2026 ಮುಹೂರ್ತ) ಬರಲು ಸಂತೋಷಪಡುತ್ತೇನೆ.\nಹೆಸರು: \nಅತಿಥಿಗಳ ಸಂಖ್ಯೆ: ',
 
     familiesEyebrow: 'ಎರಡೂ ಕುಟುಂಬಗಳ ಪರವಾಗಿ',
     groomSide: 'ವರನ ಕಡೆಯಿಂದ',
@@ -146,10 +146,10 @@ const I18N = {
     wishersTitle: 'ತಮ್ಮ ಸುಖಾಗಮನವನ್ನು ಬಯಸುವವರು',
 
     footerNote: 'ತಮ್ಮ ಆಗಮನವನ್ನೇ ಉಡುಗೊರೆಯೆಂದು ಭಾವಿಸುತ್ತೇವೆ. ನಿಮ್ಮ ಉಪಸ್ಥಿತಿಯೇ ನಮ್ಮ ಸಂತೋಷ.',
-    footerAddr: 'ಮಲೆನಾಡ ನಿಲಯ, ಶ್ರೀ ಮಹಾಲಕ್ಷ್ಮಿ ದೃಷ್ಟಿ ಎನ್‌ಕ್ಲೇವ್, ಜೆ. ಪಿ. ನಗರ, ಮೈಸೂರು',
+    footerAddr: 'ಎ.ಕೆ.ಜಿ. ಕಾಲೋನಿ, 1ನೇ ಮುಖ್ಯ ರಸ್ತೆ, ಚನ್ನಸಂದ್ರ, ಕಾಡುಗೋಡಿ ಅಂಚೆ, ಬೆಂಗಳೂರು - 560 067',
     calEyebrow: 'ನಿಮ್ಮ ಕ್ಯಾಲೆಂಡರ್‌ನಲ್ಲಿ ಗುರುತಿಸಿ',
-    calAria: 'ನವೆಂಬರ್ 2026 ಕ್ಯಾಲೆಂಡರ್; 18 ಮತ್ತು 19 ನವೆಂಬರ್ ಗುರುತಿಸಲಾಗಿದೆ',
-    calNov: 'ನವೆಂಬರ್',
+    calAria: 'ಡಿಸೆಂಬರ್ 2026 ಕ್ಯಾಲೆಂಡರ್; 12 ಮತ್ತು 13 ಡಿಸೆಂಬರ್ ಗುರುತಿಸಲಾಗಿದೆ',
+    calNov: 'ಡಿಸೆಂಬರ್',
     calDow: 'ಭಾ,ಸೋ,ಮಂ,ಬು,ಗು,ಶು,ಶ',
     daysToGo: 'ಇನ್ನು {n} ದಿನ ಬಾಕಿ', daysToGoOne: 'ಇನ್ನು 1 ದಿನ ಬಾಕಿ',
     saveBtn: 'ದಿನಾಂಕ ಕಾಯ್ದಿರಿಸಿ',

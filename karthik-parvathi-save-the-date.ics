@@ -1,0 +1,56 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Karthik weds Parvathi//Save the Date//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Karthik & Parvathi's Wedding
+BEGIN:VEVENT
+UID:reception-20261212@karthik-weds-parvathi.vercel.app
+DTSTAMP:20261127T113000Z
+DTSTART:20261212T130000Z
+DTEND:20261212T160000Z
+SUMMARY:Reception - Karthik & Parvathi's Wedding
+LOCATION:Shubha Sapthagiri Kalyana Mantapa\, Katamanallur Gate\, National Hi
+ ghway\, Hoskote - Bangalore Road\, Bangalore - 560049
+DESCRIPTION:Reception for the wedding of Karthik M. & Parvathi N. (Paru)\, 
+ 6:30 PM Onwards.\nಆರತಕ್ಷತೆ - ಕಾರ್ತಿಕ್ ಮತ್ತು ಪಾರ್ವತಿ.\nInvitation: https://k
+ arthik-weds-parvathi.vercel.app/
+URL:https://karthik-weds-parvathi.vercel.app/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Tomorrow: Reception for Karthik & Parvathi\, 6:30 PM Onwards
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Today: Reception for Karthik & Parvathi\, 6:30 PM Onwards
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:muhurtham-20261213@karthik-weds-parvathi.vercel.app
+DTSTAMP:20261127T113000Z
+DTSTART:20261212T233000Z
+DTEND:20261213T001500Z
+SUMMARY:Muhurtham - Karthik & Parvathi's Wedding
+LOCATION:Shubha Sapthagiri Kalyana Mantapa\, Katamanallur Gate\, National Hi
+ ghway\, Hoskote - Bangalore Road\, Bangalore - 560049
+DESCRIPTION:Muhurtham (Brahmi Lagna)\, 5:00 AM - 5:45 AM.\nಮುಹೂರ್ತ - ಕಾರ್ತಿಕ್ ಮತ್ತು ಪಾರ್ವತಿ.\nInvitation: https://karthik-weds-parvathi.vercel.app/
+URL:https://karthik-weds-parvathi.vercel.app/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Tomorrow: Muhurtham for Karthik & Parvathi\, 5:00 AM
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Today: Muhurtham for Karthik & Parvathi\, 5:00 AM
+END:VALARM
+END:VEVENT
+END:VCALENDAR
+

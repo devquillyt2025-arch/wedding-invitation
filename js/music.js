@@ -1,5 +1,5 @@
 'use strict';
-/* Background music: plays Madarangi-Kannada.mp3, or a synthesised instrumental if the file is missing. */
+/* Background music: plays Mangalyam-Tantunanena.mp3, or a synthesised instrumental if the file is missing. */
 
 /* ─── Music: optional MP3, otherwise a Web-Audio instrumental (Canon in D, public domain) ─── */
 const Music = (() => {

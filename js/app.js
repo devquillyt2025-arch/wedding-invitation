@@ -1,6 +1,6 @@
 'use strict';
 /* ═══════════════════════════════════════════════════════════════════════════════
-   Nitin & Amulya — invitation behaviour.
+   Wedding invitation behaviour.
    Motion (vendor/motion.js, the library behind Framer Motion) drives springs, staggers,
    in-view reveals and scroll-linked camera moves. Everything 3D degrades gracefully:
    no Motion / reduced-motion → the content is simply shown, flat.
@@ -38,7 +38,15 @@ function applyLang() {
   $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
   $$('[data-i18n-alt]').forEach(el => el.setAttribute('alt', t(el.dataset.i18nAlt)));
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-  $('#rsvpBtn').href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(t('rsvpMsg'));
+  const rsvpBtn = $('#rsvpBtn');
+  if (rsvpBtn) {
+    if (CONFIG.whatsapp) {
+      rsvpBtn.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(t('rsvpMsg'));
+      rsvpBtn.hidden = false;
+    } else {
+      rsvpBtn.hidden = true;
+    }
+  }
   langHooks.forEach(fn => { try { fn(); } catch (e) { console.error('[invite:lang]', e); } });
 }
 function setLang(next) {
@@ -63,10 +71,10 @@ safe('calendar', () => {
       + '&details=' + encodeURIComponent(details + '\nInvitation: ' + CONFIG.siteUrl)
       + '&location=' + encodeURIComponent(CONFIG.calendarPlace);
   };
-  const muhurtha = gcal(CONFIG.calendarTitle, CONFIG.weddingStart, CONFIG.weddingHours, 'Dhaaraa Muhurtha (Dhanur Lagna), 9:30 AM – 10:30 AM');
+  const muhurtha = gcal(CONFIG.calendarTitle, CONFIG.weddingStart, CONFIG.weddingHours, CONFIG.muhurthaDetails || 'Muhurtham');
   $('#calBtn').href = muhurtha;
   $('#gcalMu').href = muhurtha;
-  $('#gcalRc').href = gcal(CONFIG.receptionTitle, CONFIG.receptionStart, CONFIG.receptionHours, 'Reception, 7:30 PM');
+  $('#gcalRc').href = gcal(CONFIG.receptionTitle, CONFIG.receptionStart, CONFIG.receptionHours, CONFIG.receptionDetails || 'Reception');
 });
 
 /* ─────────────────────────────  Decorative SVG  ───────────────────────────── */
@@ -642,7 +650,8 @@ safe('press', () => {
 
 /* ─────────────────────────────  Gallery: 3D coverflow + lightbox  ───────────────────────────── */
 safe('gallery', () => {
-  const cf = $('#cf'), stageEl = $('#cfStage'), items = $$('.cf-item', stageEl), N = items.length;
+  const cf = $('#cf'), stageEl = $('#cfStage'), items = stageEl ? $$('.cf-item', stageEl) : [], N = items.length;
+  if (!cf || !stageEl || !N) return;
   const dots = $$('#cfDots i'), prev = $('#gPrev'), next = $('#gNext');
   let pos = 0, anim = null, drag = null, hold = false, visible = false, lbOpen = false, autoT = 0, resumeT = 0, cw = 0;
   const norm = i => ((i % N) + N) % N;
