@@ -16,7 +16,7 @@ const CONFIG = {
   receptionTitle: 'Nitin & Amulya — Reception',
   siteUrl: 'https://nitin-weds-amulya.vercel.app/',
   /* Path/URL to the MP3; leave empty to use the built-in synthesised instrumental. */
-  musicUrl: 'Madarangi-Kannada.mp3'          /* must sit in the same folder as this HTML file */
+  musicUrl: 'Mangalyam-Tantunanena.mp3'          /* must sit in the same folder as this HTML file */
 };
 
 /* ══════════════════════════════════════════════════════════════
