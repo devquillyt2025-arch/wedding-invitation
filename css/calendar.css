@@ -24,9 +24,13 @@
   background:linear-gradient(180deg,#FFFFFB 0%,#FBF2DF 100%);border:1px solid var(--gold-a45);
 }
 .cal-page{box-shadow:var(--shadow-lift)}
-.cal-photo{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-3);flex:0 0 auto}
-.cal-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
-.cal-photo::after{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,#FFFDF3)}
+.cal-crest{
+  display:grid;justify-items:center;align-content:center;gap:8px;min-height:130px;padding:24px 12px;
+  background:radial-gradient(ellipse at top,var(--bg-3),transparent 78%);
+  color:var(--maroon);font-family:var(--f-script);font-size:clamp(2rem,7vw,2.8rem);line-height:1.15;text-align:center;
+}
+.cal-crest .orn{margin:0}
+.cal-crest .kn{font-family:var(--f-kn-deco);font-size:.65em}
 .cal-body{padding:0 clamp(12px,4vw,18px) 16px;flex:0 0 auto}
 .cal-title{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:-4px 0 6px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:1.35rem;color:var(--maroon)}
 .cal-title b{font-weight:500;letter-spacing:.14em;color:var(--gold-text)}

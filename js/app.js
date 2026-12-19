@@ -63,18 +63,15 @@ applyLang();
 /* ─────────────────────────────  Calendar link  ───────────────────────────── */
 safe('calendar', () => {
   const fmt = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const gcal = (title, startISO, hours, details) => {
-    const s = new Date(startISO), e = new Date(s.getTime() + hours * 3600e3);
-    return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-      + '&text=' + encodeURIComponent(title)
-      + '&dates=' + fmt(s) + '/' + fmt(e)
-      + '&details=' + encodeURIComponent(details + '\nInvitation: ' + CONFIG.siteUrl)
-      + '&location=' + encodeURIComponent(CONFIG.calendarPlace);
-  };
-  const muhurtha = gcal(CONFIG.calendarTitle, CONFIG.weddingStart, CONFIG.weddingHours, CONFIG.muhurthaDetails || 'Muhurtham');
+  const start = new Date(CONFIG.weddingStart);
+  const end = new Date(start.getTime() + CONFIG.googleCalendarHours * 3600e3);
+  const muhurtha = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent(CONFIG.calendarTitle)
+    + '&dates=' + fmt(start) + '/' + fmt(end)
+    + '&details=' + encodeURIComponent(CONFIG.muhurthaDetails)
+    + '&location=' + encodeURIComponent(CONFIG.calendarPlace);
   $('#calBtn').href = muhurtha;
   $('#gcalMu').href = muhurtha;
-  $('#gcalRc').href = gcal(CONFIG.receptionTitle, CONFIG.receptionStart, CONFIG.receptionHours, CONFIG.receptionDetails || 'Reception');
 });
 
 /* ─────────────────────────────  Decorative SVG  ───────────────────────────── */
@@ -452,9 +449,9 @@ safe('envelope', () => {
 
 /* ─────────────────────────────  Scroll-linked camera  ───────────────────────────── */
 safe('scrollFx', () => {
-  const bar = $('#progress span'), fill = $('#tlFill'), tl = $('#timeline');
+  if (!fx) return;
+  const bar = $('#progress span');
   const orbs = $$('.orb'), wm = $('#worldMandala');
-  if (!fx) { fill.style.transform = 'scaleY(1)'; return; }
 
   // page progress → top bar, drifting colour orbs, slowly turning backdrop mandala
   scroll(p => {
@@ -468,8 +465,6 @@ safe('scrollFx', () => {
   scroll(p => { heroInner.style.transform = `translate3d(0,${(p * 90).toFixed(1)}px,${(-p * 280).toFixed(1)}px)`; },
     { target: hero, offset: ['start start', 'end start'] });
 
-  // the gold line that fills down the timeline
-  scroll(p => { fill.style.transform = `scaleY(${p.toFixed(3)})`; }, { target: tl, offset: ['start 0.72', 'end 0.72'] });
 });
 
 /* ─────────────────────────────  Venue: the palace gates open as you scroll  ───────────────────────────── */
@@ -552,35 +547,30 @@ safe('tiltCards', () => {
 
 /* ─────────────────────────────  Save the Date: wall calendar  ─────────────────────────────
    Builds the wedding month from CONFIG. It is on screen from the first moment (one page, one photo), then the wedding
-   days get circled in marker (drawn on); days already past are crossed out, and "N days to go" counts down. */
+   day gets circled in marker (drawn on); days already past are crossed out, and "N days to go" counts down. */
 safe('saveTheDate', () => {
   const card = $('#calCard'); if (!card) return;
   const grid = $('#calGrid'), wrap = $('#calGridWrap'), mark = $('#calMark');
   const count = $('#calCount'), note = $('#calNote'), icsBtn = $('#icsBtn');
 
-  const [Y, MO, D2] = CONFIG.weddingStart.slice(0, 10).split('-').map(Number);   // wedding month (1-based) + Muhurtha day
-  const D1 = +CONFIG.receptionStart.slice(8, 10);                                // Reception day
-  const hot = new Set([D1, D2]);
+  const [year, month, weddingDay] = CONFIG.weddingStart.slice(0, 10).split('-').map(Number);
   const nd = new Date(), today0 = new Date(nd.getFullYear(), nd.getMonth(), nd.getDate()).getTime();
-  $('#calYear').textContent = String(Y);
+  $('#calYear').textContent = String(year);
   const cell = cls => { const c = document.createElement('span'); c.className = cls; return c; };
 
-  function fill(host, year, m0, markHot) {
-    host.textContent = '';
-    for (let i = 0; i < 7; i++) { const c = cell('dow'); c.dataset.dow = i; host.appendChild(c); }
-    const first = new Date(year, m0, 1).getDay(), days = new Date(year, m0 + 1, 0).getDate();
-    for (let i = 0; i < first; i++) host.appendChild(cell('d pad'));
-    for (let d = 1; d <= days; d++) {
-      const c = cell('d'); c.textContent = d;
-      const ts = new Date(year, m0, d).getTime();
-      if (ts < today0) c.classList.add('gone'); else if (ts === today0) c.classList.add('today');
-      if (markHot && hot.has(d)) { c.classList.add('hot'); c.dataset.d = d; }
-      host.appendChild(c);
-    }
-    const total = Math.max(35, Math.ceil((first + days) / 7) * 7);          // always at least 5 weeks, so the page height never jumps
-    for (let i = first + days; i < total; i++) host.appendChild(cell('d pad'));
+  for (let i = 0; i < 7; i++) { const c = cell('dow'); c.dataset.dow = i; grid.appendChild(c); }
+  const first = new Date(year, month - 1, 1).getDay(), days = new Date(year, month, 0).getDate();
+  for (let i = 0; i < first; i++) grid.appendChild(cell('d pad'));
+  let weddingCell;
+  for (let day = 1; day <= days; day++) {
+    const c = cell('d'); c.textContent = day;
+    const ts = new Date(year, month - 1, day).getTime();
+    if (ts < today0) c.classList.add('gone'); else if (ts === today0) c.classList.add('today');
+    if (day === weddingDay) { c.classList.add('hot'); weddingCell = c; }
+    grid.appendChild(c);
   }
-  fill(grid, Y, MO - 1, true);
+  const total = Math.max(35, Math.ceil((first + days) / 7) * 7);
+  for (let i = first + days; i < total; i++) grid.appendChild(cell('d pad'));
 
   // weekday letters + "N days to go" follow the language
   const relang = () => {
@@ -598,25 +588,23 @@ safe('saveTheDate', () => {
     if (fx) { const r = icsBtn.getBoundingClientRect(); Petals.burst(r.left + r.width / 2, r.top + r.height / 2, 30); }
   });
 
-  // a hand-drawn marker loop around the wedding days (one loop if they share a week, else one each)
+  // a hand-drawn marker loop around the wedding day
   const loop = (cx, cy, rx, ry) => {
     const f = (a, b) => (cx + rx * a).toFixed(1) + ' ' + (cy + ry * b).toFixed(1);
     return `M${f(-.9, -.45)} C${f(-.6, -1.2)} ${f(.85, -1.25)} ${f(1.02, -.05)} C${f(1.12, .95)} ${f(-.55, 1.3)} ${f(-1.02, .15)} C${f(-1.12, -.6)} ${f(-.5, -1.05)} ${f(-.15, -1.15)}`;
   };
-  let paths = [];
+  const path = document.createElementNS(NS, 'path');
+  mark.appendChild(path);
   function placeMark(hide) {
-    mark.textContent = '';
-    const a = $('.d.hot[data-d="' + Math.min(D1, D2) + '"]', grid), b = $('.d.hot[data-d="' + Math.max(D1, D2) + '"]', grid);
-    paths = [];
-    if (!a || !b) return;
     mark.setAttribute('viewBox', `0 0 ${wrap.offsetWidth} ${wrap.offsetHeight}`);   // offset* = layout size, unaffected by the 3D tilt
-    (a.offsetTop === b.offsetTop ? [[a, b]] : [[a, a], [b, b]]).forEach(([p, q]) => {
-      const x0 = p.offsetLeft, x1 = q.offsetLeft + q.offsetWidth, h = p.offsetHeight;
-      const path = document.createElementNS(NS, 'path');
-      path.setAttribute('d', loop((x0 + x1) / 2, p.offsetTop + h / 2, (x1 - x0) / 2 + 3, h / 2 + 3));
-      mark.appendChild(path); paths.push(path);
-      if (hide) { const L = path.getTotalLength(); path._L = L; path.style.strokeDasharray = L; path.style.strokeDashoffset = L; }
-    });
+    const { offsetLeft, offsetTop, offsetWidth, offsetHeight } = weddingCell;
+    const halfWidth = offsetWidth / 2, halfHeight = offsetHeight / 2;
+    path.setAttribute('d', loop(offsetLeft + halfWidth, offsetTop + halfHeight, halfWidth + 3, halfHeight + 3));
+    if (hide) {
+      const length = path.getTotalLength();
+      path.style.strokeDasharray = length;
+      path.style.strokeDashoffset = length;
+    }
   }
 
   let played = false;
@@ -625,17 +613,17 @@ safe('saveTheDate', () => {
   addEventListener('resize', remeasure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
 
-  if (!fx) return;                                           // reduced motion / no library: the dates are simply shown, circled
+  if (!fx) return;                                           // reduced motion / no library: the date is shown circled
   const draw = () => {
     // numeric animate + manual style: Motion writes SVG stroke attributes itself, which would lose to the inline start-state
-    paths.forEach((p, i) => animate(0, 1, { duration: .9, delay: i * .25, ease: [.5, 0, .2, 1], onUpdate: v => { p.style.strokeDashoffset = String(p._L * (1 - v)); } }));
+    animate(path.getTotalLength(), 0, { duration: .9, ease: [.5, 0, .2, 1], onUpdate: v => { path.style.strokeDashoffset = String(v); } });
     const r = mark.getBoundingClientRect();
     setTimeout(() => Petals.burst(r.left + r.width / 2, r.top + r.height / 2, 34), 700);
   };
   inView(card, () => {
     if (played) return; played = true;
     placeMark(true);
-    setTimeout(draw, 650);                                   // the calendar is already showing; then the marker circles the dates
+    setTimeout(draw, 650);
   }, { amount: .55 });
 });
 
