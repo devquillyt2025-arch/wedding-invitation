@@ -1,108 +1,224 @@
 <!doctype html>
-<html lang="kn">
+<html lang="kn" class="locked">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ಕೃಷ್ಣ ಮತ್ತು ಭವಾನಿ — ಶುಭ ವಿವಾಹ</title>
-  <meta name="description" content="With love, the Kulkarni family invites you to the wedding of Krishna S. Kulkarni and Bhavani R. Deshpande. 8 February 2027, 12:53 PM IST, New Jayatirtha Kalyana Mantapa, Kalaburagi.">
-  <meta name="theme-color" content="#F7F1E7">
-  <meta property="og:title" content="Krishna &amp; Bhavani — The Wedding">
-  <meta property="og:description" content="Monday, 8 February 2027 · 12:53 PM IST · New Jayatirtha Kalyana Mantapa, Kalaburagi">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&family=Instrument+Serif:ital@0;1&family=Noto+Serif+Kannada:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/royal-courtyard.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="css/editorial.css">
-  <script src="js/config-i18n.js" defer></script>
-  <script src="js/music.js" defer></script>
-  <script src="js/editorial.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ಕೃಷ್ಣ ಮತ್ತು ಭವಾನಿ — ಶುಭ ವಿವಾಹ</title>
+<meta name="description" content="With love, the Kulkarni family invites you to the wedding of Krishna S. Kulkarni and Bhavani R. Deshpande. 8 February 2027, 12:53 PM IST, New Jayatirtha Kalyana Mantapa, Kalaburagi.">
+<meta name="theme-color" content="#140a2c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%237d0b30'/%3E%3Cpath d='M16 25C6 18 7 10 12 9c2.4-.4 3.6 1.2 4 2.4.4-1.2 1.6-2.8 4-2.4 5 1 6 9-4 16z' fill='%23ffd58d'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Krishna &amp; Bhavani — The Wedding">
+<meta property="og:description" content="Monday, 8 February 2027 · 12:53 PM IST · New Jayatirtha Kalyana Mantapa, Kalaburagi">
+<!-- link preview: these must be full addresses on the domain that serves the page; bump ?v= when the picture changes -->
+<meta property="og:url" content="https://krishna-weds-bhavani.vercel.app/">
+<meta property="og:image" content="https://krishna-weds-bhavani.vercel.app/og-cover.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>/* Every load or refresh starts at the top, with the curtain closed again. */
+(function () {
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  window.scrollTo(0, 0);
+})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<noscript><style>html.locked, html.locked body { overflow: auto; } #gate, #dock { display: none; }</style></noscript>
+<script src="js/config-i18n.js" defer></script>
+<script src="js/music.js" defer></script>
+<script src="js/story.js" defer></script>
+<script src="vendor/three.min.js" defer></script>
+<script src="js/world/util.js" defer></script>
+<script src="js/world/env.js" defer></script>
+<script src="js/world/flora.js" defer></script>
+<script src="js/world/sets.js" defer></script>
+<script src="js/world/main.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#celebration" data-i18n="skipLink">ಆಹ್ವಾನಕ್ಕೆ ನೇರವಾಗಿ ಹೋಗಿ</a>
-  <div class="reading-progress" aria-hidden="true"><span></span></div>
-  <header class="masthead">
-    <a class="monogram" href="#home" data-label="couple" aria-label="ಕೃಷ್ಣ ಮತ್ತು ಭವಾನಿ"><span>K</span><i>&amp;</i><span>B</span></a>
-    <p><span class="en">THE WEDDING · 08 FEBRUARY 2027</span><span class="kn">ಶುಭ ವಿವಾಹ · 08 ಫೆಬ್ರವರಿ 2027</span></p>
-    <div class="header-actions">
-      <div class="languages" role="group" data-label="language" aria-label="ಭಾಷೆ"><button type="button" data-language="kn" aria-pressed="true" lang="kn">ಕನ್ನಡ</button><button type="button" data-language="en" aria-pressed="false" lang="en">English</button></div>
-      <button class="music-button" id="music" aria-pressed="false" aria-label="ಸಂಗೀತ ಆರಂಭಿಸಿ"><i></i><i></i><i></i><i></i></button>
+<body data-ch="-1">
+<div id="backdrop" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="petals" aria-hidden="true"></div>
+
+<svg id="sunArc" viewBox="0 0 120 62" aria-hidden="true">
+  <path d="M10 54 A50 46 0 0 1 110 54" fill="none"/>
+  <line x1="2" y1="54" x2="118" y2="54"/>
+  <circle id="sunDot" cx="10" cy="54" r="5"/>
+</svg>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-silk" aria-hidden="true"><span>ಶ್ರೀ</span></div>
+  <div class="gate-copy">
+    <p class="eyebrow" data-i18n="gateEyebrow">ನಿಮಗೆ ಆದರದ ಆಹ್ವಾನ</p>
+    <h2 id="gateTitle" class="gate-names gold-text"><span data-i18n="krishna">ಕೃಷ್ಣ</span> <i>&amp;</i> <span data-i18n="bhavani">ಭವಾನಿ</span></h2>
+    <button id="openGate" class="btn btn-gold btn-big" type="button"><span data-i18n="gateOpen">ಅಂತರಪಟ ಸರಿಸಿ</span></button>
+    <p class="gate-hint" data-i18n="gateHint">ಎಲ್ಲಿಯಾದರೂ ಸ್ಪರ್ಶಿಸಿ · ಸಂಗೀತದೊಂದಿಗೆ</p>
+    <button id="skipGate" class="btn-link" type="button" data-i18n="skip">ನೇರವಾಗಿ ಆಹ್ವಾನಕ್ಕೆ</button>
+  </div>
+</div>
+
+<main id="story">
+  <!-- 0 · Sunrise: the lotus and the names -->
+  <section class="ch" id="hero" aria-labelledby="heroTitle">
+    <div class="copy">
+      <p class="eyebrow" data-i18n="heroEyebrow">ಕುಲಕರ್ಣಿ ಪರಿವಾರದ ಮದುವೆಯ ಮಮತೆಯ ಕರೆಯೋಲೆ</p>
+      <h1 id="heroTitle" class="names">
+        <span class="gold-text" data-i18n="krishna">ಕೃಷ್ಣ</span>
+        <i class="amp">&amp;</i>
+        <span class="gold-text" data-i18n="bhavani">ಭವಾನಿ</span>
+      </h1>
+      <p class="datechip" data-i18n="heroDate">ಸೋಮವಾರ · 8 ಫೆಬ್ರವರಿ 2027</p>
+      <p class="place" data-i18n="heroPlace">ಕಲಬುರಗಿ</p>
+      <p class="scroll-cue"><span data-i18n="scrollHint">ಪಯಣ ಆರಂಭಿಸಲು ಮೇಲೆ ಸರಿಸಿ</span><b aria-hidden="true"></b></p>
     </div>
-  </header>
-  <main>
-    <section class="cover" id="home">
-      <div class="cover-image image-depth"><img src="assets/royal-courtyard.jpg" width="1536" height="1024" alt="" fetchpriority="high"></div>
-      <div class="cover-shade"></div>
-      <div class="cover-heading">
-        <p class="eyebrow"><span class="en">A royal celebration. A story of our own.</span><span class="kn">ನಮ್ಮ ಬದುಕಿನ ಸುಂದರ ಶುಭಾರಂಭ</span></p>
-        <h1><span class="name-line"><span class="en">Krishna</span><span class="kn">ಕೃಷ್ಣ</span></span><span class="name-line second-name"><i>&amp;</i><span class="en">Bhavani</span><span class="kn">ಭವಾನಿ</span></span></h1>
+  </section>
+
+  <!-- 1 · The sanctum -->
+  <section class="ch" id="blessings" aria-labelledby="invTitle">
+    <div class="copy">
+      <p class="eyebrow" id="invTitle" data-i18n="invEyebrow">ಮಂಗಳಾಚರಣೆ</p>
+      <p class="prasanna" data-i18n="prasanna1">॥ ಶ್ರೀ ಲಕ್ಷ್ಮೀ ವೆಂಕಟೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನ ॥</p>
+      <p class="prasanna" data-i18n="prasanna2">॥ ಶ್ರೀ ಭಾಗ್ಯವಂತಿ ದೇವಿ ಪ್ರಸನ್ನ ॥</p>
+      <hr class="rule">
+      <p class="verse" data-i18n="shloka">ಕಲ್ಯಾಣಾದ್ಭುತಗಾತ್ರಾಯ ಕಾಮಿತಾರ್ಥ ಪ್ರದಾಯಿಣೇ ।
+ಶ್ರೀ ಮದ್ವೆಂಕಟನಾಥಾಯ ಶ್ರೀನಿವಾಸಾಯ ಮಂಗಳಂ ॥</p>
+      <p class="meaning" data-i18n="shlokaMeaning"></p>
+    </div>
+  </section>
+
+  <!-- 2 · Bride and groom -->
+  <section class="ch" id="couple" aria-labelledby="coupleTitle">
+    <div class="copy">
+      <p class="eyebrow" data-i18n="coupleEyebrow">ವರ ಮತ್ತು ವಧು</p>
+      <h2 id="coupleTitle" data-i18n="coupleTitle">ಎರಡು ಮನೆತನಗಳ ಶುಭ ಸಂಗಮ</h2>
+      <article class="person groom" data-tilt>
+        <p class="role" data-i18n="groomRole">ವರ</p>
+        <h3 class="gold-text" data-i18n="groomName">ಚಿ॥ ರಾ॥ ಕೃಷ್ಣ ಎಸ್. ಕುಲಕರ್ಣಿ</h3>
+        <p data-i18n="groomParents">ಶ್ರೀಮತಿ ಸರೋಜಿನಿ ಮತ್ತು ಶ್ರೀ ಸುಧೀಂದ್ರ ಕೆ. ಕುಲಕರ್ಣಿ ಇವರ ದ್ವಿತೀಯ ಪುತ್ರ</p>
+      </article>
+      <article class="person bride" data-tilt>
+        <p class="role" data-i18n="brideRole">ವಧು</p>
+        <h3 class="gold-text" data-i18n="brideName">ಚಿ॥ ಕುಂ॥ ಸೌ॥ ಕಾಂ॥ ಭವಾನಿ ಆರ್. ದೇಶಪಾಂಡೆ</h3>
+        <p data-i18n="brideParents">ಆಳಂದದ ಶ್ರೀಮತಿ ರೇಷ್ಮಾ ಮತ್ತು ಶ್ರೀ ರಾಜಕುಮಾರ ದತ್ತಾತ್ರೇಯ ದೇಶಪಾಂಡೆ ಇವರ ಸುಪುತ್ರಿ</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3 · Two hearts become one -->
+  <section class="ch" id="union" aria-labelledby="unionTitle">
+    <div class="copy">
+      <p class="eyebrow" data-i18n="unionEyebrow">ದೈವ ಸಂಕಲ್ಪ</p>
+      <h2 id="unionTitle" class="gold-text" data-i18n="unionTitle">ಎರಡು ಜೀವ, ಒಂದು ಪಯಣ</h2>
+      <p data-i18n="unionText">ಎರಡು ಹೃದಯಗಳು ಒಂದಾಗುವ ಶುಭ ಘಳಿಗೆ.</p>
+      <p class="bigdate">08 <b>·</b> 02 <b>·</b> 2027</p>
+    </div>
+  </section>
+
+  <!-- 4 · Noon: the muhurtham -->
+  <section class="ch" id="muhurtham" aria-labelledby="muTitle">
+    <div class="copy">
+      <p class="eyebrow" data-i18n="muEyebrow">ಶುಭ ಮುಹೂರ್ತ</p>
+      <h2 id="muTitle" data-i18n="muTitle">ಅಭಿಜಿತ್ ಲಗ್ನ</h2>
+      <p class="bigtime gold-text" data-i18n="muTime">ಮಧ್ಯಾಹ್ನ 12:53</p>
+      <p class="datechip" data-i18n="muDate">ಸೋಮವಾರ, 8 ಫೆಬ್ರವರಿ 2027</p>
+      <p class="meaning" data-i18n="muSun">ಸೂರ್ಯ ನೆತ್ತಿಗೇರುವ ಮಂಗಳ ಘಳಿಗೆ</p>
+      <p class="panchanga" data-i18n="muPanchanga">ಶಾಲಿವಾಹನ ಶಕೆ 1948 · ಶ್ರೀ ಪರಾಭವನಾಮ ಸಂವತ್ಸರ · ಮಾಘ ಶುದ್ಧ ದ್ವಿತೀಯಾ</p>
+      <div id="countdown" class="countdown" aria-live="off">
+        <div><strong data-cd="0">00</strong><span data-i18n="cdDays">ದಿನ</span></div>
+        <div><strong data-cd="1">00</strong><span data-i18n="cdHours">ಗಂಟೆ</span></div>
+        <div><strong data-cd="2">00</strong><span data-i18n="cdMins">ನಿಮಿಷ</span></div>
+        <div><strong data-cd="3">00</strong><span data-i18n="cdSecs">ಸೆಕೆಂಡು</span></div>
       </div>
-      <div class="cover-invitation"><span class="cover-line"></span><p><span class="en">With the blessings of our families,<br>we invite you into our next chapter.</span><span class="kn">ನಮ್ಮ ಕುಟುಂಬಗಳ ಆಶೀರ್ವಾದದೊಂದಿಗೆ,<br>ನಮ್ಮ ಹೊಸ ಪಯಣಕ್ಕೆ ನಿಮಗೆ ಆಹ್ವಾನ.</span></p><a href="#blessings" data-label="explore" aria-label="ಆಮಂತ್ರಣ ನೋಡಿ"><span aria-hidden="true">↓</span></a></div>
-      <div class="cover-date"><span>08</span><div><b class="en">FEBRUARY</b><b class="kn">ಫೆಬ್ರವರಿ</b><small>2027</small></div></div>
-      <p class="cover-place"><span class="en">KALABURAGI, INDIA</span><span class="kn">ಕಲಬುರಗಿ, ಭಾರತ</span></p>
-    </section>
-    <section class="blessings paper" id="blessings">
-      <div class="invocation reveal" data-reveal="ink"><p class="eyebrow"><span class="en">An auspicious beginning</span><span class="kn">ಶುಭಾರಂಭ</span></p><div class="lamp-mark" aria-hidden="true"><span></span><i></i><b></b></div><h2><span class="en">With grace.<br>With blessings.<br><em>With love.</em></span><span class="kn">ದೈವಕೃಪೆಯೊಂದಿಗೆ.<br>ಆಶೀರ್ವಾದದೊಂದಿಗೆ.<br><em>ಪ್ರೀತಿಯಿಂದ.</em></span></h2><p class="invocation-text"><span class="en">॥ Sri Lakshmi Venkateshwara Swami Prasanna ॥</span><span class="kn">॥ ಶ್ರೀ ಲಕ್ಷ್ಮೀ ವೆಂಕಟೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನ ॥</span></p><p data-i18n="heroPre">ಶ್ರೀ ಭಾಗ್ಯವಂತಿ ದೇವಿಯ ಕೃಪಾಶೀರ್ವಾದಗಳೊಂದಿಗೆ</p></div>
-      <div class="blessing-verse reveal" data-reveal="ink"><p class="verse" data-i18n="verseText">ಮನುಷ್ಯನ ಜೀವಿತ ಕಾಲವೇ ಒಂದು ಸುಮುಹೂರ್ತ
-ವಿವಾಹವು ನಡೆಯುವ ಹಾದಿಯೇ ಹೊರತು ಸೇರುವ ಮನೆಯಲ್ಲ
-ಗಂಡ ಹೆಂಡಿರನ್ನು ಒಟ್ಟಿಗೆ ಬದುಕುವಂತೆ ಮಾಡುವ ಸಾಧನ ಪ್ರೀತಿಯೊಂದೇ
-(ಪ್ರೀತಿಯೇ ಬಂಧನ)</p><p class="verse-by" data-i18n="verseBy">— ರಾಷ್ಟ್ರಕವಿ ಕುವೆಂಪು</p><p class="family-invites" data-i18n="heroPost">ಕುಲಕರ್ಣಿ ಪರಿವಾರದಿಂದ ನಿಮಗೂ ಮತ್ತು ನಿಮ್ಮ ಕುಟುಂಬದವರಿಗೂ ಪ್ರೀತಿಯ ಆಮಂತ್ರಣ</p></div>
-    </section>
-    <section class="person-chapter groom-chapter" id="groom">
-      <figure class="person-image reveal" data-reveal="mask"><img src="assets/wedding-still-life.jpg" width="1024" height="1536" alt="" loading="lazy"><figcaption><span class="en">THE BEAUTY OF A NEW BEGINNING</span><span class="kn">ಹೊಸ ಬದುಕಿನ ಸುಂದರ ಆರಂಭ</span></figcaption><span class="image-initial" aria-hidden="true">K.</span></figure>
-      <div class="person-story">
-        <p class="eyebrow reveal" data-reveal="ink" data-i18n="groomRole">ವರ</p>
-        <h2 class="reveal" data-reveal="type"><span class="en">Krishna<small>S. Kulkarni</small></span><span class="kn">ಕೃಷ್ಣ<small>ಎಸ್. ಕುಲಕರ್ಣಿ</small></span></h2>
-        <div class="person-rule"></div>
-        <p class="parent-copy reveal" data-reveal="ink" data-i18n="groomParents">ಶ್ರೀಮತಿ ಸರೋಜಿನಿ ಮತ್ತು ಶ್ರೀ ಸುಧೀಂದ್ರ ಕೆ. ಕುಲಕರ್ಣಿ ಇವರ ದ್ವಿತೀಯ ಪುತ್ರ</p>
-        <p class="person-quote reveal" data-reveal="ink"><span class="en">The beginning of<br><em>everything, together.</em></span><span class="kn">ನಮ್ಮ ಹೊಸ ಬದುಕಿನ<br><em>ಸುಂದರ ಶುಭಾರಂಭ.</em></span></p>
+      <p id="countdownDone" class="meaning" data-i18n="cdDone" hidden></p>
+      <div class="actions">
+        <a id="icsLink" class="btn btn-gold" href="krishna-bhavani-save-the-date.ics" download="Krishna-Bhavani-Wedding.ics" data-i18n="saveBtn">ದಿನಾಂಕ ಕಾಯ್ದಿರಿಸಿ</a>
+        <a id="googleCalendar" class="btn btn-ghost" href="https://calendar.google.com/" target="_blank" rel="noopener" data-i18n="gcalBtn">ಗೂಗಲ್ ಕ್ಯಾಲೆಂಡರ್</a>
       </div>
-    </section>
-    <div class="union-strip"><p><span class="en">Two families. One beautiful beginning.</span><span class="kn">ಎರಡು ಕುಟುಂಬಗಳು. ಒಂದು ಸುಂದರ ಶುಭಾರಂಭ.</span></p><span aria-hidden="true">&amp;</span></div>
-    <section class="person-chapter bride-chapter" id="bride">
-      <div class="person-story">
-        <p class="eyebrow reveal" data-reveal="ink" data-i18n="brideRole">ವಧು</p>
-        <h2 class="reveal" data-reveal="type"><span class="en">Bhavani<small>R. Deshpande</small></span><span class="kn">ಭವಾನಿ<small>ಆರ್. ದೇಶಪಾಂಡೆ</small></span></h2>
-        <div class="person-rule"></div>
-        <p class="parent-copy reveal" data-reveal="ink" data-i18n="brideParents">ಆಳಂದದ ಶ್ರೀಮತಿ ರೇಣುಕಾ ಮತ್ತು ಶ್ರೀ ರಾಜಕುಮಾರ ದತ್ತಾತ್ರೇಯ ದೇಶಪಾಂಡೆ ಇವರ ಸುಪುತ್ರಿ</p>
-        <p class="person-quote reveal" data-reveal="ink"><span class="en">A lifetime of moments.<br><em>A love to call home.</em></span><span class="kn">ಜೀವನದ ಪ್ರತಿ ಕ್ಷಣದಲ್ಲೂ<br><em>ಪ್ರೀತಿಯ ಜೊತೆ.</em></span></p>
+      <p id="icsStatus" class="status" role="status"></p>
+      <button id="bless" class="btn btn-rose" type="button" data-i18n="blessBtn">ಅಕ್ಷತೆ ಹಾಕಿ ಆಶೀರ್ವದಿಸಿ</button>
+      <p id="blessStatus" class="status" role="status"></p>
+    </div>
+  </section>
+
+  <!-- 5 · The mantapa -->
+  <section class="ch" id="venue" aria-labelledby="venueTitle">
+    <div class="copy">
+      <p class="eyebrow" data-i18n="veEyebrow">ವಿವಾಹ ಸ್ಥಳ</p>
+      <h2 id="venueTitle" class="gold-text" data-i18n="veName">ನ್ಯೂಜಯತೀರ್ಥ
+ಕಲ್ಯಾಣ ಮಂಟಪ</h2>
+      <p class="place" data-i18n="veAddr">ಉದನೂರ ರಸ್ತೆ, ಕಲಬುರಗಿ</p>
+      <p class="invite-text" data-i18n="veInvite">ಗುರು-ಹಿರಿಯರು ನಿಶ್ಚಯಿಸಿರುವುದರಿಂದ ತಾವುಗಳು ಸಹಕುಟುಂಬ ಸಮೇತರಾಗಿ ಆಗಮಿಸಿ ವಧು-ವರರನ್ನು ಆಶೀರ್ವದಿಸಿ ಶುಭ ಹಾರೈಸಬೇಕಾಗಿ ಕೋರುತ್ತೇವೆ.</p>
+      <div class="actions"><a id="mapsLink" class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=New+Jayatirtha+Kalyana+Mantapa%2C+Udanoor+Road%2C+Kalaburagi" target="_blank" rel="noopener" data-i18n="mapsBtn">ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ</a></div>
+      <p class="drag-hint" data-i18n="dragHint">⟷ ಮಂಟಪವನ್ನು ಎಳೆದು ತಿರುಗಿಸಿ</p>
+    </div>
+  </section>
+
+  <!-- 6 · Families, at dusk -->
+  <section class="ch" id="families" aria-labelledby="familyTitle">
+    <div class="copy">
+      <p class="eyebrow" data-i18n="faEyebrow">ತಮ್ಮ ಆಗಮನಾಭಿಲಾಷಿಗಳು</p>
+      <h2 id="familyTitle" class="gold-text" data-i18n="faTitle">ಕುಲಕರ್ಣಿ ಪರಿವಾರ</h2>
+      <p class="host" data-i18n="host1">ಶ್ರೀಮತಿ ವಿಮಲಾ ಬಾಯಿ ಮತ್ತು ಶ್ರೀ ಪ್ರಭಾಕರ ಕೆ. ಕುಲಕರ್ಣಿ, ವಕೀಲರು</p>
+      <p class="host" data-i18n="host2">ಶ್ರೀಮತಿ ಸರೋಜಿನಿ ಮತ್ತು ಶ್ರೀ ಸುಧೀಂದ್ರ ಕೆ. ಕುಲಕರ್ಣಿ</p>
+      <hr class="rule">
+      <p class="addr" data-i18n="hostAddr">ನಂ. 42, 1ನೇ ‘ಎ’ ಅಡ್ಡರಸ್ತೆ, ಮುನೇಶ್ವರ ಬಡಾವಣೆ, ಅಯ್ಯಪ್ಪನಗರ, ಕೆ.ಆರ್. ಪುರಂ, ಬೆಂಗಳೂರು – 560036</p>
+    </div>
+  </section>
+
+  <!-- 7 · Night of lanterns -->
+  <section class="ch" id="finale" aria-labelledby="finalTitle">
+    <div class="copy">
+      <p class="eyebrow" data-i18n="fiEyebrow">ಮಂಗಳಾರತಿ</p>
+      <p class="verse" data-i18n="fiVerse">ಲಕ್ಷ್ಮೀ ನಾರಾಯಣರ ಚರಣಕ್ಕೆ ಶರಣೆಂಬೆ ।
+ಪಕ್ಷಿವಾಹನ್ನಗೆರಗುವೆ ॥
+ಪಕ್ಷಿವಾಹನ್ನಗೆರಗುವೆ ಅನುದಿನ
+ರಕ್ಷಿಸಲಿ ನಮ್ಮ ವಧುವರರ</p>
+      <p class="meaning" data-i18n="fiMeaning"></p>
+      <h2 id="finalTitle" class="gold-text" data-i18n="fiTitle">ನಿಮ್ಮ ಉಪಸ್ಥಿತಿಯೇ
+ನಮ್ಮ ಸಂತೋಷ</h2>
+      <p class="sign" data-i18n="fiSign">ಪ್ರೀತಿಯಿಂದ, ಕುಲಕರ್ಣಿ ಪರಿವಾರ</p>
+      <div class="actions">
+        <button id="share" class="btn btn-gold" type="button" data-i18n="shareBtn">ಆಮಂತ್ರಣ ಹಂಚಿಕೊಳ್ಳಿ</button>
+        <button id="showCard" class="btn btn-ghost" type="button" data-i18n="cardBtn">ಮುದ್ರಿತ ಆಮಂತ್ರಣ</button>
+        <a id="rsvp" class="btn btn-ghost" href="#" target="_blank" rel="noopener" data-i18n="rsvpBtn" hidden>ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಉತ್ತರಿಸಿ</a>
       </div>
-      <figure class="bride-composition reveal" data-reveal="mask"><img src="assets/wedding-still-life.jpg" width="1024" height="1536" alt="" loading="lazy"><div class="silk-panel" aria-hidden="true"><span>B.</span></div><figcaption><span class="en">A LOVE TO CALL HOME</span><span class="kn">ಪ್ರೀತಿಯ ಹೊಸ ಪಯಣ</span></figcaption></figure>
-    </section>
-    <section class="celebration paper" id="celebration">
-      <div class="celebration-heading"><p class="eyebrow"><span class="en">The day, the details, the forever</span><span class="kn">ನಮ್ಮ ಶುಭದಿನದ ವಿವರಗಳು</span></p><h2 class="reveal" data-reveal="type"><span class="en">Let the celebrations<br><em>begin.</em></span><span class="kn">ಸಂಭ್ರಮಕ್ಕೆ<br><em>ಸ್ವಾಗತ.</em></span></h2></div>
-      <div class="itinerary">
-        <div class="oversized-date reveal" data-reveal="date"><strong>08</strong><p><span class="en">FEBRUARY</span><span class="kn">ಫೆಬ್ರವರಿ</span> <span>2027</span></p></div>
-        <div class="event-details">
-          <div class="event-line" aria-hidden="true"><i></i></div>
-          <p class="event-day" data-i18n="muDate">ಸೋಮವಾರ, 8 ಫೆಬ್ರವರಿ 2027</p>
-          <h3><span class="en">The Muhurtham</span><span class="kn">ವಿವಾಹ ಮುಹೂರ್ತ</span></h3>
-          <p class="event-time" data-i18n="muTime">ಮಧ್ಯಾಹ್ನ 12:53 ರಿಂದ</p><p class="lagna" data-i18n="muLagna">ಅಭಿಜಿತ್ ಲಗ್ನ</p>
-          <p class="event-location" data-i18n="heroVenue">ನ್ಯೂಜಯತೀರ್ಥ ಕಲ್ಯಾಣ ಮಂಟಪ, ಕಲಬುರಗಿ</p>
-          <div class="event-actions"><a href="krishna-bhavani-save-the-date.ics" class="button burgundy" download="Krishna-Bhavani-Wedding.ics"><span data-i18n="saveBtn">ದಿನಾಂಕ ಕಾಯ್ದಿರಿಸಿ</span><b>↓</b></a><a id="googleCalendar" href="https://calendar.google.com/" class="text-link" target="_blank" rel="noopener"><span data-i18n="gcal">ಗೂಗಲ್ ಕ್ಯಾಲೆಂಡರ್</span> ↗</a></div>
-          <p id="calendarStatus" class="status" aria-live="polite"></p>
-        </div>
-      </div>
-      <div class="countdown-row"><p id="countdownMessage"><span class="en">Counting the moments<br><em>until we celebrate.</em></span><span class="kn">ನಮ್ಮ ಸಂಭ್ರಮದ<br><em>ಶುಭದಿನದ ನಿರೀಕ್ಷೆಯಲ್ಲಿ.</em></span></p><div id="countdown" class="countdown"></div></div>
-    </section>
-    <section class="destination" id="venue">
-      <div class="destination-photo image-depth"><img src="assets/royal-courtyard.jpg" width="1536" height="1024" alt="" loading="lazy"></div>
-      <div class="destination-info"><p class="eyebrow"><span class="en">Where our story becomes a celebration</span><span class="kn">ನಮ್ಮ ಸಂಭ್ರಮದ ತಾಣ</span></p><h2 class="reveal" data-reveal="type"><span class="en">New Jayatirtha<br><em>Kalyana Mantapa.</em></span><span class="kn">ನ್ಯೂಜಯತೀರ್ಥ<br><em>ಕಲ್ಯಾಣ ಮಂಟಪ.</em></span></h2><div class="destination-bottom"><p data-i18n="venueAddr">ಉದನೂರ ರಸ್ತೆ, ಕಲಬುರಗಿ</p><a class="button ivory" href="https://www.google.com/maps/search/?api=1&amp;query=New+Jayatirtha+Kalyana+Mantapa%2C+Udanoor+Road%2C+Kalaburagi" target="_blank" rel="noopener"><span data-i18n="mapsBtn">ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ</span><b>↗</b></a></div></div>
-      <span class="art-caption"><span class="en">IMAGINED ARCHITECTURAL SETTING</span><span class="kn">ಕಲ್ಪಿತ ವಾಸ್ತುಶಿಲ್ಪದ ದೃಶ್ಯ</span></span>
-    </section>
-    <section class="album paper" id="album">
-      <div class="album-heading"><h2 class="reveal" data-reveal="type"><span class="en">An invitation<br>to <em>treasure.</em></span><span class="kn">ಪ್ರೀತಿಯಿಂದ<br><em>ಒಂದು ಕರೆಯೋಲೆ.</em></span></h2><div><p class="eyebrow"><span class="en">From our family to yours</span><span class="kn">ನಮ್ಮ ಕುಟುಂಬದಿಂದ ನಿಮಗೆ</span></p><p><span class="en">The words, the blessings,<br>the beginning of our forever.</span><span class="kn">ಆಶೀರ್ವಾದಗಳು, ಪ್ರೀತಿಯ ಮಾತುಗಳು,<br>ನಮ್ಮ ಹೊಸ ಬದುಕಿನ ಶುಭಾರಂಭ.</span></p><p class="album-instruction"><span class="en">Select a page to read the invitation ↗</span><span class="kn">ಆಮಂತ್ರಣ ಓದಲು ಪುಟವನ್ನು ಸ್ಪರ್ಶಿಸಿ ↗</span></p></div></div>
-      <div class="album-desk">
-        <a class="album-page cover-page" data-photo="0" href="WhatsApp%20Image%202026-12-13%20at%2010.14.48%20PM%20(1).jpeg"><img src="WhatsApp%20Image%202026-12-13%20at%2010.14.48%20PM%20(1).jpeg" width="1080" height="580" alt="ಮುದ್ರಿತ ಮದುವೆಯ ಆಮಂತ್ರಣದ ಮುಖಪುಟವನ್ನು ತೆರೆಯಿರಿ" data-i18n-alt="cardCoverAlt" loading="lazy"><span class="page-caption"><span class="en">THE INVITATION</span><span class="kn">ಆಮಂತ್ರಣ</span><b>↗</b></span></a>
-        <a class="album-page details-page" data-photo="1" href="WhatsApp%20Image%202026-12-13%20at%2010.14.48%20PM.jpeg"><img src="WhatsApp%20Image%202026-12-13%20at%2010.14.48%20PM.jpeg" width="589" height="1280" alt="ವಧು-ವರ ಮತ್ತು ಕುಟುಂಬದ ವಿವರಗಳಿರುವ ಪೂರ್ಣ ಆಮಂತ್ರಣವನ್ನು ತೆರೆಯಿರಿ" data-i18n-alt="cardDetailsAlt" loading="lazy"><span class="page-caption"><span class="en">THE BLESSINGS &amp; DETAILS</span><span class="kn">ಆಶೀರ್ವಾದ ಮತ್ತು ವಿವರಗಳು</span><b>↗</b></span></a>
-      </div>
-    </section>
-    <section class="families paper" id="families"><div class="family-heading"><p class="eyebrow" data-i18n="familiesEyebrow">ಎರಡೂ ಕುಟುಂಬಗಳ ಪರವಾಗಿ</p><h2 class="reveal" data-reveal="type"><span class="en">A union of hearts.<br><em>A coming together of families.</em></span><span class="kn">ಮನಸ್ಸುಗಳ ಮಿಲನ.<br><em>ಕುಟುಂಬಗಳ ಸಂಗಮ.</em></span></h2></div><div class="family-columns"><div><h3 data-i18n="groomSide">ವರನ ಕಡೆಯಿಂದ</h3><p><span class="en">Smt. Sarojini<br>Sri Sudhindra K. Kulkarni</span><span class="kn">ಶ್ರೀಮತಿ ಸರೋಜಿನಿ<br>ಶ್ರೀ ಸುಧೀಂದ್ರ ಕೆ. ಕುಲಕರ್ಣಿ</span></p></div><div><h3 data-i18n="brideSide">ವಧುವಿನ ಕಡೆಯಿಂದ</h3><p><span class="en">Smt. Renuka<br>Sri Rajakumar Dattatreya Deshpande</span><span class="kn">ಶ್ರೀಮತಿ ರೇಣುಕಾ<br>ಶ್ರೀ ರಾಜಕುಮಾರ ದತ್ತಾತ್ರೇಯ ದೇಶಪಾಂಡೆ</span></p><small><span class="en">Aland</span><span class="kn">ಆಳಂದ</span></small></div></div><div class="hosts"><h3 data-i18n="wishersTitle">ತಮ್ಮ ಸುಖಾಗಮನವನ್ನು ಬಯಸುವವರು</h3><p><span class="en">Smt. Vimala Bai &amp; Sri Prabhakar K. Kulkarni, Advocate<br>Smt. Sarojini &amp; Sri Sudhindra K. Kulkarni</span><span class="kn">ಶ್ರೀಮತಿ ವಿಮಲಾ ಬಾಯಿ ಮತ್ತು ಶ್ರೀ ಪ್ರಭಾಕರ ಕೆ. ಕುಲಕರ್ಣಿ, ವಕೀಲರು<br>ಶ್ರೀಮತಿ ಸರೋಜಿನಿ ಮತ್ತು ಶ್ರೀ ಸುಧೀಂದ್ರ ಕೆ. ಕುಲಕರ್ಣಿ</span></p><p class="address" data-i18n="footerAddr">ನಂ. 42, 1ನೇ ಎ ಅಡ್ಡರಸ್ತೆ, ಮುನೇಶ್ವರ ಬಡಾವಣೆ, ಅಯ್ಯಪ್ಪನಗರ, ಕೆ.ಆರ್. ಪುರಂ, ಬೆಂಗಳೂರು 560036</p></div></section>
-    <section class="finale" id="rsvp"><div class="finale-image image-depth"><img src="assets/wedding-still-life.jpg" width="1024" height="1536" alt="" loading="lazy"></div><div class="finale-copy"><p class="eyebrow"><span class="en">The next chapter needs you</span><span class="kn">ನಮ್ಮ ಸಂಭ್ರಮಕ್ಕೆ ನಿಮ್ಮ ಉಪಸ್ಥಿತಿ</span></p><h2 class="reveal" data-reveal="type"><span class="en">Come for the love.<br>Stay for the <em>memories.</em></span><span class="kn">ನಮ್ಮ ಪ್ರೀತಿಯ ಸಂಭ್ರಮಕ್ಕೆ<br><em>ನಿಮಗೆ ಹೃತ್ಪೂರ್ವಕ ಆಹ್ವಾನ.</em></span></h2><p data-i18n="rsvpText">ನಿಮ್ಮ ಉಪಸ್ಥಿತಿ ಮತ್ತು ಆಶೀರ್ವಾದಗಳು ನಮ್ಮ ಈ ಶುಭ ದಿನವನ್ನು ಇನ್ನಷ್ಟು ಸ್ಮರಣೀಯವಾಗಿಸುತ್ತವೆ. ಈ ಪ್ರೀತಿಯ ಸಂಭ್ರಮದಲ್ಲಿ ಭಾಗಿಯಾಗಲು ನಿಮಗೂ ಮತ್ತು ನಿಮ್ಮ ಕುಟುಂಬದವರಿಗೂ ಹೃತ್ಪೂರ್ವಕ ಆಹ್ವಾನ.</p><a id="rsvpButton" class="button ivory" hidden target="_blank" rel="noopener"><span data-i18n="rsvpBtn">ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಉತ್ತರಿಸಿ</span><b>↗</b></a><a id="contact" class="contact-link" hidden></a><p class="closing-signature"><span class="en">With love, Krishna &amp; Bhavani</span><span class="kn">ಪ್ರೀತಿಯಿಂದ, ಕೃಷ್ಣ ಮತ್ತು ಭವಾನಿ</span></p></div></section>
-  </main>
-  <footer class="paper"><a class="monogram" href="#home" data-label="top" aria-label="ಆರಂಭಕ್ಕೆ ಹೋಗಿ"><span>K</span><i>&amp;</i><span>B</span></a><p data-i18n="footerNote">ತಮ್ಮ ಆಗಮನವನ್ನೇ ಉಡುಗೊರೆಯೆಂದು ಭಾವಿಸುತ್ತೇವೆ. ನಿಮ್ಮ ಉಪಸ್ಥಿತಿಯೇ ನಮ್ಮ ಸಂತೋಷ.</p><span>08 · 02 · 2027</span></footer>
-  <nav class="chapter-dock" data-label="chapters" aria-label="ಆಹ್ವಾನ ನೋಡಿ"><button id="chaptersButton" aria-expanded="false" aria-controls="chaptersMenu"><span class="menu-lines" aria-hidden="true"></span><span data-ui="chapters">ಆಹ್ವಾನ ನೋಡಿ</span></button><a href="#celebration" data-ui="celebration">ಶುಭ ವಿವಾಹ</a><a href="#venue" data-ui="venue">ವಿವಾಹ ಸ್ಥಳ</a></nav>
-  <dialog id="chaptersMenu" class="chapter-menu" data-label="chapters" aria-label="ಆಹ್ವಾನ ನೋಡಿ"><button class="dialog-close" data-close="chaptersMenu" data-label="close" aria-label="ಮುಚ್ಚಿ">×</button><p class="eyebrow" data-ui="contents">ನಮ್ಮ ಸಂಭ್ರಮದಲ್ಲಿ</p><a href="#blessings" data-ui="blessings">ಶುಭಾಶೀರ್ವಾದ</a><a href="#groom" data-ui="groom">ವರ</a><a href="#bride" data-ui="bride">ವಧು</a><a href="#celebration" data-ui="celebration">ಶುಭ ವಿವಾಹ</a><a href="#venue" data-ui="venue">ವಿವಾಹ ಸ್ಥಳ</a><a href="#album" data-ui="invitation">ಆಮಂತ್ರಣ</a><a href="#families" data-ui="families">ನಮ್ಮ ಕುಟುಂಬಗಳು</a></dialog>
-  <dialog class="lightbox" id="lightbox" data-label="invitation" aria-label="ಆಮಂತ್ರಣ"><button class="dialog-close" data-close="lightbox" data-label="close" aria-label="ಮುಚ್ಚಿ">×</button><div class="lightbox-stage"><img id="lightboxImage" alt=""></div><div class="lightbox-controls"><button id="previousPhoto" data-label="previous" aria-label="ಹಿಂದಿನ ಪುಟ">←</button><span id="photoCount" aria-live="polite">1 / 2</span><button id="nextPhoto" data-label="next" aria-label="ಮುಂದಿನ ಪುಟ">→</button></div></dialog>
-  <dialog class="opening" id="opening" data-label="invitation" aria-label="ಆಮಂತ್ರಣ"><div class="opening-panel opening-left" aria-hidden="true"><img src="assets/royal-courtyard.jpg" alt=""><span></span></div><div class="opening-panel opening-right" aria-hidden="true"><img src="assets/royal-courtyard.jpg" alt=""><span></span></div><div class="opening-light" aria-hidden="true"></div><div class="languages opening-languages" role="group" data-label="language" aria-label="ಭಾಷೆ"><button type="button" data-language="kn" aria-pressed="true" lang="kn">ಕನ್ನಡ</button><button type="button" data-language="en" aria-pressed="false" lang="en">English</button></div><div class="opening-copy"><p class="eyebrow"><span class="en">With love, the Kulkarni family</span><span class="kn">ಕುಲಕರ್ಣಿ ಪರಿವಾರದ ಪ್ರೀತಿಯ ಆಹ್ವಾನ</span></p><p class="opening-monogram">K<i>&amp;</i>B</p><h2><span class="en">A story of love.<br>A celebration of <em>forever.</em></span><span class="kn">ಪ್ರೀತಿಯ ಹೊಸ ಪಯಣ.<br><em>ಶುಭ ವಿವಾಹದ ಸಂಭ್ರಮ.</em></span></h2><button class="button ivory" id="enter"><span data-ui="enter">ನಮ್ಮ ಸಂಭ್ರಮಕ್ಕೆ ಬನ್ನಿ</span><b>↗</b></button><p class="opening-date">08 · 02 · 2027</p></div><button class="opening-skip" id="skipOpening" data-ui="skip">ನೇರವಾಗಿ ಆಹ್ವಾನಕ್ಕೆ ↗</button></dialog>
+      <p id="shareStatus" class="status" role="status"></p>
+      <button id="replay" class="btn-link" type="button" data-i18n="replayBtn">ಮತ್ತೆ ನೋಡಿ</button>
+    </div>
+  </section>
+</main>
+
+<nav id="dock" data-i18n-label="navDock" aria-label="ಆಮಂತ್ರಣದ ನಿಯಂತ್ರಣಗಳು">
+  <button id="music" type="button" aria-pressed="false" aria-label="ಸಂಗೀತ ಆರಂಭಿಸಿ"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+  <div class="lang" role="group" data-i18n-label="navLang" aria-label="ಭಾಷೆ">
+    <button type="button" data-lang="kn" lang="kn" aria-pressed="true">ಕನ್ನಡ</button>
+    <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+  </div>
+  <button id="tour" type="button" data-i18n-label="tourStart" aria-label="ಚಿತ್ರದಂತೆ ನೋಡಿ" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5.5v13l11-6.5z"/><path class="stop" d="M7 7h10v10H7z"/></svg>
+  </button>
+  <button id="toMuhurtham" type="button" data-i18n-label="navCalendar" aria-label="ಮುಹೂರ್ತ">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 14h2v2H9z"/></svg>
+  </button>
+  <a id="dockMap" href="https://www.google.com/maps/search/?api=1&amp;query=New+Jayatirtha+Kalyana+Mantapa%2C+Udanoor+Road%2C+Kalaburagi" target="_blank" rel="noopener" data-i18n-label="navMap" aria-label="ಮಂಟಪದ ನಕ್ಷೆ">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle fill="none" cx="12" cy="9" r="2.6"/></svg>
+  </a>
+</nav>
+
+<dialog id="lightbox" aria-labelledby="lbTitle">
+  <h2 id="lbTitle" class="sr-only" data-i18n="cardBtn">ಮುದ್ರಿತ ಆಮಂತ್ರಣ</h2>
+  <button id="lbClose" type="button" data-i18n-label="close" aria-label="ಮುಚ್ಚಿ">×</button>
+  <div class="lb-stage">
+    <img src="assets/card-cover.jpg" data-i18n-alt="cardCoverAlt" alt="" width="944" height="578" loading="lazy">
+    <img src="assets/card-details.jpg" data-i18n-alt="cardDetailsAlt" alt="" width="526" height="788" loading="lazy" hidden>
+  </div>
+  <div class="lb-nav">
+    <button id="lbPrev" type="button" data-i18n-label="previous" aria-label="ಹಿಂದಿನ ಪುಟ">←</button>
+    <span id="lbCount" aria-live="polite">1 / 2</span>
+    <button id="lbNext" type="button" data-i18n-label="next" aria-label="ಮುಂದಿನ ಪುಟ">→</button>
+  </div>
+</dialog>
 </body>
 </html>

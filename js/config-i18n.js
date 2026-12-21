@@ -1,137 +1,180 @@
 'use strict';
-/* Invitation copy + settings. Edit text here; Kannada is the default language. */
+/* Every word and setting on the invitation lives here. Kannada is the default language.
+   Names, dates and family details are taken from the printed card. */
 
-/* ══════════════════════════════════════════════════════════════
-   CONFIG
-   ══════════════════════════════════════════════════════════════ */
 const CONFIG = {
-  weddingStart: '2027-02-08T12:53:00+05:30', /* Muhurtham in IST */
-  googleCalendarHours: 1,                   /* Suggested time block for the Google Calendar editor */
-  whatsapp: '',                              /* optional: country code + number, digits only (e.g. '9198XXXXXXXX') */
+  weddingStart: '2027-02-08T12:53:00+05:30', /* Muhurtham, IST */
+  googleCalendarHours: 1,                    /* length of the Google Calendar entry */
+  whatsapp: '',                              /* optional RSVP number: country code + number, digits only */
   calendarTitle: 'Krishna & Bhavani — Muhurtham',
   calendarPlace: 'New Jayatirtha Kalyana Mantapa, Udanoor Road, Kalaburagi',
   muhurthaDetails: 'Muhurtham (Abhijit Lagna) begins at 12:53 PM IST.',
-  /* Path/URL to the MP3; leave empty to use the built-in synthesised instrumental. */
-  musicUrl: 'Mangalyam-Tantunanena.mp3'          /* must sit in the same folder as this HTML file */
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=New+Jayatirtha+Kalyana+Mantapa%2C+Udanoor+Road%2C+Kalaburagi',
+  musicUrl: 'Mangalyam-Tantunanena.mp3'      /* leave empty to use the built-in synthesised instrumental */
 };
 
-/* ══════════════════════════════════════════════════════════════
-   I18N STORE — every swappable string, English + Kannada.
-   Static headings and name lists use paired .only-en / .only-kn markup instead.
-   ══════════════════════════════════════════════════════════════ */
 const I18N = {
-  en: {
-    skipLink: 'Skip to invitation',
-    envInvited: 'You are cordially invited',
-    envTap: 'Tap the seal to open',
-    heroPre: 'With the blessings of Sri Bhagyavanti Devi',
-    heroPost: 'The Kulkarni family warmly invites you and your family to celebrate with us',
-    heroMonth: 'February',
-    heroVenue: 'New Jayatirtha Kalyana Mantapa, Kalaburagi',
-    cdDays: 'Days', cdHours: 'Hours', cdMins: 'Mins', cdSecs: 'Secs',
-    cdDone: 'Thank you for celebrating with us',
-    scrollCue: 'Scroll',
-
-    verseText: 'A whole human lifetime is one auspicious moment.\nMarriage is a path to walk together, not a house to arrive at.\nWhat keeps husband and wife living as one is love alone —\nlove is the bond.',
-    verseBy: '— Rashtrakavi Kuvempu',
-
-    coupleEyebrow: 'Two souls, one journey',
-    couplePoem: 'Please join us in wishing the beginning of our new life together.\nYour presence and blessings will make our special day even more memorable.',
-    groomRole: 'The Groom',
-    brideRole: 'The Bride',
-    groomParents: 'Second son of Smt. Sarojini and Sri Sudhindra K. Kulkarni',
-    brideParents: 'Daughter of Smt. Renuka and Sri Rajakumar Dattatreya Deshpande of Aland',
-
-    eventsEyebrow: 'Join us for',
-    muDate: 'Monday, 8 February 2027', muTime: 'From 12:53 PM IST', muLagna: 'Abhijit Lagna',
-
-    venueEyebrow: 'Where hearts unite',
-    venueAddr: 'Udanoor Road, Kalaburagi',
-    mapsBtn: 'Open in Google Maps',
-    calBtn: 'Add to Calendar',
-
-    cardCoverAlt: 'Open the cover of the printed wedding invitation',
-    cardDetailsAlt: 'Open the full wedding invitation with the couple and family details',
-
-    rsvpEyebrow: 'Warmly awaiting your presence',
-    rsvpText: 'Your presence and blessings will make our special day even more memorable. We warmly invite you and your family to share in this celebration of love.',
-    rsvpBtn: 'RSVP on WhatsApp',
-    rsvpMsg: "Namaste! I'd be delighted to attend Krishna & Bhavani's wedding on 8 February 2027.\nName: \nNumber of guests: ",
-
-    familiesEyebrow: 'With love from both families',
-    groomSide: "Groom's family",
-    brideSide: "Bride's family",
-    wishersTitle: 'Wishing for your joyful arrival',
-
-    footerNote: 'Your arrival is the only gift we wish for. Your presence is our joy.',
-    footerAddr: 'No. 42, 1st A Cross, Muneshwara Layout, Ayyappa Nagar, K.R. Puram, Bengaluru 560036',
-    calEyebrow: 'Mark your calendar',
-    calAria: 'Calendar for February 2027 with 8 February marked',
-    calDow: 'S,M,T,W,T,F,S',
-    daysToGo: '{n} days to go', daysToGoOne: '1 day to go',
-    saveBtn: 'Save the Date',
-    gcal: 'Google Calendar',
-    remindNote: 'Adds the Muhurtham with reminders',
-    icsHint: 'Open the downloaded file to add the Muhurtham to your calendar',
-
-    musicPrompt: 'Tap to play music',
-    musicPlay: 'Play music', musicPause: 'Pause music'
-  },
   kn: {
-    skipLink: 'ಆಹ್ವಾನಕ್ಕೆ ನೇರವಾಗಿ ಹೋಗಿ',
-    envInvited: 'ನಿಮಗೆ ಆದರದ ಆಹ್ವಾನ',
-    envTap: 'ತೆರೆಯಲು ಮುದ್ರೆಯನ್ನು ಸ್ಪರ್ಶಿಸಿ',
-    heroPre: 'ಶ್ರೀ ಭಾಗ್ಯವಂತಿ ದೇವಿಯ ಕೃಪಾಶೀರ್ವಾದಗಳೊಂದಿಗೆ',
-    heroPost: 'ಕುಲಕರ್ಣಿ ಪರಿವಾರದಿಂದ ನಿಮಗೂ ಮತ್ತು ನಿಮ್ಮ ಕುಟುಂಬದವರಿಗೂ ಪ್ರೀತಿಯ ಆಮಂತ್ರಣ',
-    heroMonth: 'ಫೆಬ್ರವರಿ',
-    heroVenue: 'ನ್ಯೂಜಯತೀರ್ಥ ಕಲ್ಯಾಣ ಮಂಟಪ, ಕಲಬುರಗಿ',
+    title: 'ಕೃಷ್ಣ ಮತ್ತು ಭವಾನಿ — ಶುಭ ವಿವಾಹ',
+    krishna: 'ಕೃಷ್ಣ', bhavani: 'ಭವಾನಿ',
+
+    gateEyebrow: 'ನಿಮಗೆ ಆದರದ ಆಹ್ವಾನ',
+    gateOpen: 'ಅಂತರಪಟ ಸರಿಸಿ',
+    gateHint: 'ಎಲ್ಲಿಯಾದರೂ ಸ್ಪರ್ಶಿಸಿ · ಸಂಗೀತದೊಂದಿಗೆ',
+    skip: 'ನೇರವಾಗಿ ಆಹ್ವಾನಕ್ಕೆ',
+
+    heroEyebrow: 'ಕುಲಕರ್ಣಿ ಪರಿವಾರದ ಮದುವೆಯ ಮಮತೆಯ ಕರೆಯೋಲೆ',
+    heroDate: 'ಸೋಮವಾರ · 8 ಫೆಬ್ರವರಿ 2027',
+    heroPlace: 'ಕಲಬುರಗಿ',
+    scrollHint: 'ಪಯಣ ಆರಂಭಿಸಲು ಮೇಲೆ ಸರಿಸಿ',
+
+    invEyebrow: 'ಮಂಗಳಾಚರಣೆ',
+    prasanna1: '॥ ಶ್ರೀ ಲಕ್ಷ್ಮೀ ವೆಂಕಟೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನ ॥',
+    prasanna2: '॥ ಶ್ರೀ ಭಾಗ್ಯವಂತಿ ದೇವಿ ಪ್ರಸನ್ನ ॥',
+    shloka: 'ಕಲ್ಯಾಣಾದ್ಭುತಗಾತ್ರಾಯ ಕಾಮಿತಾರ್ಥ ಪ್ರದಾಯಿಣೇ ।\nಶ್ರೀ ಮದ್ವೆಂಕಟನಾಥಾಯ ಶ್ರೀನಿವಾಸಾಯ ಮಂಗಳಂ ॥',
+    shlokaMeaning: '',
+
+    coupleEyebrow: 'ವರ ಮತ್ತು ವಧು',
+    coupleTitle: 'ಎರಡು ಮನೆತನಗಳ ಶುಭ ಸಂಗಮ',
+    groomRole: 'ವರ',
+    groomName: 'ಚಿ॥ ರಾ॥ ಕೃಷ್ಣ ಎಸ್. ಕುಲಕರ್ಣಿ',
+    groomParents: 'ಶ್ರೀಮತಿ ಸರೋಜಿನಿ ಮತ್ತು ಶ್ರೀ ಸುಧೀಂದ್ರ ಕೆ. ಕುಲಕರ್ಣಿ ಇವರ ದ್ವಿತೀಯ ಪುತ್ರ',
+    brideRole: 'ವಧು',
+    brideName: 'ಚಿ॥ ಕುಂ॥ ಸೌ॥ ಕಾಂ॥ ಭವಾನಿ ಆರ್. ದೇಶಪಾಂಡೆ',
+    brideParents: 'ಆಳಂದದ ಶ್ರೀಮತಿ ರೇಷ್ಮಾ ಮತ್ತು ಶ್ರೀ ರಾಜಕುಮಾರ ದತ್ತಾತ್ರೇಯ ದೇಶಪಾಂಡೆ ಇವರ ಸುಪುತ್ರಿ',
+
+    unionEyebrow: 'ದೈವ ಸಂಕಲ್ಪ',
+    unionTitle: 'ಎರಡು ಜೀವ, ಒಂದು ಪಯಣ',
+    unionText: 'ಎರಡು ಹೃದಯಗಳು ಒಂದಾಗುವ ಶುಭ ಘಳಿಗೆ.',
+
+    muEyebrow: 'ಶುಭ ಮುಹೂರ್ತ',
+    muTitle: 'ಅಭಿಜಿತ್ ಲಗ್ನ',
+    muTime: 'ಮಧ್ಯಾಹ್ನ 12:53',
+    muDate: 'ಸೋಮವಾರ, 8 ಫೆಬ್ರವರಿ 2027',
+    muPanchanga: 'ಶಾಲಿವಾಹನ ಶಕೆ 1948 · ಶ್ರೀ ಪರಾಭವನಾಮ ಸಂವತ್ಸರ · ಮಾಘ ಶುದ್ಧ ದ್ವಿತೀಯಾ',
+    muSun: 'ಸೂರ್ಯ ನೆತ್ತಿಗೇರುವ ಮಂಗಳ ಘಳಿಗೆ',
     cdDays: 'ದಿನ', cdHours: 'ಗಂಟೆ', cdMins: 'ನಿಮಿಷ', cdSecs: 'ಸೆಕೆಂಡು',
     cdDone: 'ನಮ್ಮೊಂದಿಗೆ ಸಂಭ್ರಮಿಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು',
-    scrollCue: 'ಮುಂದೆ',
+    saveBtn: 'ದಿನಾಂಕ ಕಾಯ್ದಿರಿಸಿ',
+    gcalBtn: 'ಗೂಗಲ್ ಕ್ಯಾಲೆಂಡರ್',
+    icsHint: 'ಡೌನ್‌ಲೋಡ್ ಆದ ಫೈಲ್ ತೆರೆದು ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ',
+    blessBtn: 'ಅಕ್ಷತೆ ಹಾಕಿ ಆಶೀರ್ವದಿಸಿ',
+    blessDone: 'ನಿಮ್ಮ ಆಶೀರ್ವಾದ ತಲುಪಿತು 🙏',
 
-    verseText: 'ಮನುಷ್ಯನ ಜೀವಿತ ಕಾಲವೇ ಒಂದು ಸುಮುಹೂರ್ತ\nವಿವಾಹವು ನಡೆಯುವ ಹಾದಿಯೇ ಹೊರತು ಸೇರುವ ಮನೆಯಲ್ಲ\nಗಂಡ ಹೆಂಡಿರನ್ನು ಒಟ್ಟಿಗೆ ಬದುಕುವಂತೆ ಮಾಡುವ ಸಾಧನ ಪ್ರೀತಿಯೊಂದೇ\n(ಪ್ರೀತಿಯೇ ಬಂಧನ)',
-    verseBy: '— ರಾಷ್ಟ್ರಕವಿ ಕುವೆಂಪು',
-
-    coupleEyebrow: 'ಎರಡು ಮನಸ್ಸು, ಒಂದೇ ಪಯಣ',
-    couplePoem: 'ನಮ್ಮ ಹೊಸ ಜೀವನದ ಶುಭಾರಂಭಕ್ಕೆ ಹಾರೈಸಲು ದಯವಿಟ್ಟು ನಮ್ಮೊಂದಿಗೆ ಸೇರಿ.\nನಿಮ್ಮ ಉಪಸ್ಥಿತಿ ಮತ್ತು ಆಶೀರ್ವಾದಗಳು ನಮ್ಮ ಈ ವಿಶೇಷ ದಿನವನ್ನು ಇನ್ನಷ್ಟು ಸ್ಮರಣೀಯವಾಗಿಸುತ್ತವೆ.',
-    groomRole: 'ವರ',
-    brideRole: 'ವಧು',
-    groomParents: 'ಶ್ರೀಮತಿ ಸರೋಜಿನಿ ಮತ್ತು ಶ್ರೀ ಸುಧೀಂದ್ರ ಕೆ. ಕುಲಕರ್ಣಿ ಇವರ ದ್ವಿತೀಯ ಪುತ್ರ',
-    brideParents: 'ಆಳಂದದ ಶ್ರೀಮತಿ ರೇಣುಕಾ ಮತ್ತು ಶ್ರೀ ರಾಜಕುಮಾರ ದತ್ತಾತ್ರೇಯ ದೇಶಪಾಂಡೆ ಇವರ ಸುಪುತ್ರಿ',
-
-    eventsEyebrow: 'ನಮ್ಮೊಂದಿಗೆ ಸಂಭ್ರಮಿಸಿ',
-    muDate: 'ಸೋಮವಾರ, 8 ಫೆಬ್ರವರಿ 2027', muTime: 'ಮಧ್ಯಾಹ್ನ 12:53 ರಿಂದ', muLagna: 'ಅಭಿಜಿತ್ ಲಗ್ನ',
-
-    venueEyebrow: 'ಮನಸುಗಳು ಒಂದಾಗುವ ತಾಣ',
-    venueAddr: 'ಉದನೂರ ರಸ್ತೆ, ಕಲಬುರಗಿ',
+    veEyebrow: 'ವಿವಾಹ ಸ್ಥಳ',
+    veName: 'ನ್ಯೂಜಯತೀರ್ಥ\nಕಲ್ಯಾಣ ಮಂಟಪ',
+    veAddr: 'ಉದನೂರ ರಸ್ತೆ, ಕಲಬುರಗಿ',
+    veInvite: 'ಗುರು-ಹಿರಿಯರು ನಿಶ್ಚಯಿಸಿರುವುದರಿಂದ ತಾವುಗಳು ಸಹಕುಟುಂಬ ಸಮೇತರಾಗಿ ಆಗಮಿಸಿ ವಧು-ವರರನ್ನು ಆಶೀರ್ವದಿಸಿ ಶುಭ ಹಾರೈಸಬೇಕಾಗಿ ಕೋರುತ್ತೇವೆ.',
     mapsBtn: 'ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ',
-    calBtn: 'ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ',
+    dragHint: '⟷ ಮಂಟಪವನ್ನು ಎಳೆದು ತಿರುಗಿಸಿ',
 
-    cardCoverAlt: 'ಮುದ್ರಿತ ಮದುವೆಯ ಆಮಂತ್ರಣದ ಮುಖಪುಟವನ್ನು ತೆರೆಯಿರಿ',
-    cardDetailsAlt: 'ವಧು-ವರ ಮತ್ತು ಕುಟುಂಬದ ವಿವರಗಳಿರುವ ಪೂರ್ಣ ಆಮಂತ್ರಣವನ್ನು ತೆರೆಯಿರಿ',
+    faEyebrow: 'ತಮ್ಮ ಆಗಮನಾಭಿಲಾಷಿಗಳು',
+    faTitle: 'ಕುಲಕರ್ಣಿ ಪರಿವಾರ',
+    host1: 'ಶ್ರೀಮತಿ ವಿಮಲಾ ಬಾಯಿ ಮತ್ತು ಶ್ರೀ ಪ್ರಭಾಕರ ಕೆ. ಕುಲಕರ್ಣಿ, ವಕೀಲರು',
+    host2: 'ಶ್ರೀಮತಿ ಸರೋಜಿನಿ ಮತ್ತು ಶ್ರೀ ಸುಧೀಂದ್ರ ಕೆ. ಕುಲಕರ್ಣಿ',
+    hostAddr: 'ನಂ. 42, 1ನೇ ‘ಎ’ ಅಡ್ಡರಸ್ತೆ, ಮುನೇಶ್ವರ ಬಡಾವಣೆ, ಅಯ್ಯಪ್ಪನಗರ, ಕೆ.ಆರ್. ಪುರಂ, ಬೆಂಗಳೂರು – 560036',
 
-    rsvpEyebrow: 'ನಿಮ್ಮ ಆಗಮನಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದ್ದೇವೆ',
-    rsvpText: 'ನಿಮ್ಮ ಉಪಸ್ಥಿತಿ ಮತ್ತು ಆಶೀರ್ವಾದಗಳು ನಮ್ಮ ಈ ಶುಭ ದಿನವನ್ನು ಇನ್ನಷ್ಟು ಸ್ಮರಣೀಯವಾಗಿಸುತ್ತವೆ. ಈ ಪ್ರೀತಿಯ ಸಂಭ್ರಮದಲ್ಲಿ ಭಾಗಿಯಾಗಲು ನಿಮಗೂ ಮತ್ತು ನಿಮ್ಮ ಕುಟುಂಬದವರಿಗೂ ಹೃತ್ಪೂರ್ವಕ ಆಹ್ವಾನ.',
+    fiEyebrow: 'ಮಂಗಳಾರತಿ',
+    fiVerse: 'ಲಕ್ಷ್ಮೀ ನಾರಾಯಣರ ಚರಣಕ್ಕೆ ಶರಣೆಂಬೆ ।\nಪಕ್ಷಿವಾಹನ್ನಗೆರಗುವೆ ॥\nಪಕ್ಷಿವಾಹನ್ನಗೆರಗುವೆ ಅನುದಿನ\nರಕ್ಷಿಸಲಿ ನಮ್ಮ ವಧುವರರ',
+    fiMeaning: '',
+    fiTitle: 'ನಿಮ್ಮ ಉಪಸ್ಥಿತಿಯೇ\nನಮ್ಮ ಸಂತೋಷ',
+    fiSign: 'ಪ್ರೀತಿಯಿಂದ, ಕುಲಕರ್ಣಿ ಪರಿವಾರ',
+    shareBtn: 'ಆಮಂತ್ರಣ ಹಂಚಿಕೊಳ್ಳಿ',
+    cardBtn: 'ಮುದ್ರಿತ ಆಮಂತ್ರಣ',
     rsvpBtn: 'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಉತ್ತರಿಸಿ',
     rsvpMsg: 'ನಮಸ್ಕಾರ! 8 ಫೆಬ್ರವರಿ 2027 ರಂದು ನಡೆಯುವ ಕೃಷ್ಣ ಮತ್ತು ಭವಾನಿ ಅವರ ವಿವಾಹಕ್ಕೆ ಬರಲು ಸಂತೋಷಪಡುತ್ತೇನೆ.\nಹೆಸರು: \nಅತಿಥಿಗಳ ಸಂಖ್ಯೆ: ',
+    replayBtn: 'ಮತ್ತೆ ನೋಡಿ',
+    shareTitle: 'ಕೃಷ್ಣ ಮತ್ತು ಭವಾನಿ — ಶುಭ ವಿವಾಹ',
+    shareText: 'ಕೃಷ್ಣ ಮತ್ತು ಭವಾನಿ ಅವರ ಶುಭ ವಿವಾಹಕ್ಕೆ (8 ಫೆಬ್ರವರಿ 2027) ನಿಮಗೆ ಪ್ರೀತಿಯ ಆಹ್ವಾನ.',
+    copied: 'ಆಮಂತ್ರಣದ ಲಿಂಕ್ ನಕಲಿಸಲಾಗಿದೆ',
 
-    familiesEyebrow: 'ಎರಡೂ ಕುಟುಂಬಗಳ ಪರವಾಗಿ',
-    groomSide: 'ವರನ ಕಡೆಯಿಂದ',
-    brideSide: 'ವಧುವಿನ ಕಡೆಯಿಂದ',
-    wishersTitle: 'ತಮ್ಮ ಸುಖಾಗಮನವನ್ನು ಬಯಸುವವರು',
+    musicPlay: 'ಸಂಗೀತ ಆರಂಭಿಸಿ', musicPause: 'ಸಂಗೀತ ನಿಲ್ಲಿಸಿ',
+    tourStart: 'ಚಿತ್ರದಂತೆ ನೋಡಿ', tourStop: 'ನಿಲ್ಲಿಸಿ',
+    navCalendar: 'ಮುಹೂರ್ತ', navMap: 'ಮಂಟಪದ ನಕ್ಷೆ', navLang: 'ಭಾಷೆ', navDock: 'ಆಮಂತ್ರಣದ ನಿಯಂತ್ರಣಗಳು',
+    close: 'ಮುಚ್ಚಿ', previous: 'ಹಿಂದಿನ ಪುಟ', next: 'ಮುಂದಿನ ಪುಟ',
+    cardCoverAlt: 'ಮುದ್ರಿತ ಆಮಂತ್ರಣದ ಮುಖಪುಟ',
+    cardDetailsAlt: 'ವಧು-ವರ ಮತ್ತು ಕುಟುಂಬದ ವಿವರಗಳಿರುವ ಮುದ್ರಿತ ಆಮಂತ್ರಣ'
+  },
 
-    footerNote: 'ತಮ್ಮ ಆಗಮನವನ್ನೇ ಉಡುಗೊರೆಯೆಂದು ಭಾವಿಸುತ್ತೇವೆ. ನಿಮ್ಮ ಉಪಸ್ಥಿತಿಯೇ ನಮ್ಮ ಸಂತೋಷ.',
-    footerAddr: 'ನಂ. 42, 1ನೇ ಎ ಅಡ್ಡರಸ್ತೆ, ಮುನೇಶ್ವರ ಬಡಾವಣೆ, ಅಯ್ಯಪ್ಪನಗರ, ಕೆ.ಆರ್. ಪುರಂ, ಬೆಂಗಳೂರು 560036',
-    calEyebrow: 'ನಿಮ್ಮ ಕ್ಯಾಲೆಂಡರ್‌ನಲ್ಲಿ ಗುರುತಿಸಿ',
-    calAria: 'ಫೆಬ್ರವರಿ 2027ರ ಕ್ಯಾಲೆಂಡರ್, ಫೆಬ್ರವರಿ 8 ಅನ್ನು ಗುರುತಿಸಲಾಗಿದೆ',
-    calDow: 'ಭಾ,ಸೋ,ಮಂ,ಬು,ಗು,ಶು,ಶ',
-    daysToGo: 'ಇನ್ನು {n} ದಿನ ಬಾಕಿ', daysToGoOne: 'ಇನ್ನು 1 ದಿನ ಬಾಕಿ',
-    saveBtn: 'ದಿನಾಂಕ ಕಾಯ್ದಿರಿಸಿ',
-    gcal: 'ಗೂಗಲ್ ಕ್ಯಾಲೆಂಡರ್',
-    remindNote: 'ಮುಹೂರ್ತವನ್ನು ಜ್ಞಾಪನೆಯೊಂದಿಗೆ ಸೇರಿಸುತ್ತದೆ',
-    icsHint: 'ಡೌನ್‌ಲೋಡ್ ಆದ ಫೈಲ್ ತೆರೆದು ಮುಹೂರ್ತವನ್ನು ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ',
+  en: {
+    title: 'Krishna & Bhavani — The Wedding',
+    krishna: 'Krishna', bhavani: 'Bhavani',
 
-    musicPrompt: 'ಸಂಗೀತ ಕೇಳಲು ಸ್ಪರ್ಶಿಸಿ',
-    musicPlay: 'ಸಂಗೀತ ಆರಂಭಿಸಿ', musicPause: 'ಸಂಗೀತ ನಿಲ್ಲಿಸಿ'
+    gateEyebrow: 'You are lovingly invited',
+    gateOpen: 'Lower the Antarpata',
+    gateHint: 'Tap anywhere to open · with music',
+    skip: 'Skip to the invitation',
+
+    heroEyebrow: 'The Kulkarni family lovingly invites you to the wedding of',
+    heroDate: 'Monday · 8 February 2027',
+    heroPlace: 'Kalaburagi',
+    scrollHint: 'Swipe up to begin the journey',
+
+    invEyebrow: 'With divine blessings',
+    prasanna1: '॥ Sri Lakshmi Venkateshwara Swami Prasanna ॥',
+    prasanna2: '॥ Sri Bhagyavanti Devi Prasanna ॥',
+    shloka: 'Kalyāṇādbhuta-gātrāya kāmitārtha-pradāyine\nŚrīmad-Veṅkaṭa-nāthāya Śrīnivāsāya maṅgalam',
+    shlokaMeaning: 'Auspiciousness to Srinivasa, Lord of Venkata, of wondrous blessed form, who grants every heartfelt wish.',
+
+    coupleEyebrow: 'The couple',
+    coupleTitle: 'Two families, one celebration',
+    groomRole: 'The Groom',
+    groomName: 'Chi. Krishna S. Kulkarni',
+    groomParents: 'Second son of Smt. Sarojini and Sri Sudhindra K. Kulkarni',
+    brideRole: 'The Bride',
+    brideName: 'Chi. Sou. Bhavani R. Deshpande',
+    brideParents: 'Daughter of Smt. Reshma and Sri Rajakumar Dattatreya Deshpande of Aland',
+
+    unionEyebrow: 'Written in the stars',
+    unionTitle: 'Two lives, one journey',
+    unionText: 'The blessed moment when two hearts become one.',
+
+    muEyebrow: 'The auspicious moment',
+    muTitle: 'Abhijit Lagna',
+    muTime: '12:53 PM',
+    muDate: 'Monday, 8 February 2027',
+    muPanchanga: 'Shalivahana Shaka 1948 · Parabhava Samvatsara · Magha Shuddha Dwitiya',
+    muSun: 'The blessed hour when the sun stands highest',
+    cdDays: 'Days', cdHours: 'Hours', cdMins: 'Mins', cdSecs: 'Secs',
+    cdDone: 'Thank you for celebrating with us',
+    saveBtn: 'Save the Date',
+    gcalBtn: 'Google Calendar',
+    icsHint: 'Open the downloaded file to add it to your calendar',
+    blessBtn: 'Shower akshata to bless them',
+    blessDone: 'Your blessing has reached them 🙏',
+
+    veEyebrow: 'The venue',
+    veName: 'New Jayatirtha\nKalyana Mantapa',
+    veAddr: 'Udanoor Road, Kalaburagi',
+    veInvite: 'As blessed by our Gurus and elders, we request you to join us with your family, bless the bride and groom, and grace the celebration.',
+    mapsBtn: 'Open in Google Maps',
+    dragHint: '⟷ Drag to look around the mantapa',
+
+    faEyebrow: 'Awaiting your arrival',
+    faTitle: 'The Kulkarni family',
+    host1: 'Smt. Vimala Bai and Sri Prabhakar K. Kulkarni, Advocate',
+    host2: 'Smt. Sarojini and Sri Sudhindra K. Kulkarni',
+    hostAddr: 'No. 42, 1st ‘A’ Cross, Muneshwara Layout, Ayyappa Nagar, K.R. Puram, Bengaluru – 560036',
+
+    fiEyebrow: 'A blessing',
+    fiVerse: 'Lakṣmī Nārāyaṇara caraṇakke śaraṇembe\nPakṣivāhannageraguve\nPakṣivāhannageraguve anudina\nrakṣisali namma vadhuvarara',
+    fiMeaning: 'We bow at the feet of Lakshmi and Narayana, who rides the great bird. May they watch over our bride and groom every day.',
+    fiTitle: 'Your presence is\nour greatest joy',
+    fiSign: 'With love, the Kulkarni family',
+    shareBtn: 'Share the invitation',
+    cardBtn: 'Printed card',
+    rsvpBtn: 'RSVP on WhatsApp',
+    rsvpMsg: "Namaste! I'd be delighted to attend Krishna & Bhavani's wedding on 8 February 2027.\nName: \nNumber of guests: ",
+    replayBtn: 'Watch again',
+    shareTitle: 'Krishna & Bhavani — The Wedding',
+    shareText: "You are warmly invited to Krishna & Bhavani's wedding on 8 February 2027.",
+    copied: 'Invitation link copied',
+
+    musicPlay: 'Play music', musicPause: 'Pause music',
+    tourStart: 'Play as a film', tourStop: 'Stop',
+    navCalendar: 'Muhurtham', navMap: 'Venue map', navLang: 'Language', navDock: 'Invitation controls',
+    close: 'Close', previous: 'Previous page', next: 'Next page',
+    cardCoverAlt: 'Cover of the printed wedding invitation',
+    cardDetailsAlt: 'Printed invitation with the couple and family details'
   }
 };

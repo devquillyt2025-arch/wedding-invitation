@@ -88,8 +88,9 @@ const Music = (() => {
       fadeFile(.85, 3000);
       if (p && p.catch) p.catch(err => {
         playing = false; emit();
-        // Autoplay blocked → wait for a tap; anything else means the file is unusable → use the synth
-        if (err && err.name !== 'NotAllowedError') { useFile = false; play(); }
+        // Autoplay blocked → wait for a tap; AbortError → paused while still loading;
+        // anything else means the file is unusable → use the synth
+        if (err && err.name !== 'NotAllowedError' && err.name !== 'AbortError') { useFile = false; play(); }
       });
       return;
     }
