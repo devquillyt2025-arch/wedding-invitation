@@ -61,7 +61,7 @@
 
 <main id="story">
   <!-- 0 · Sunrise: the lotus and the names -->
-  <section class="ch" id="hero" aria-labelledby="heroTitle">
+  <section class="ch" id="hero" data-stop="0" aria-labelledby="heroTitle">
     <div class="copy">
       <p class="eyebrow" data-i18n="heroEyebrow">ಕುಲಕರ್ಣಿ ಪರಿವಾರದ ಮದುವೆಯ ಮಮತೆಯ ಕರೆಯೋಲೆ</p>
       <h1 id="heroTitle" class="names">
@@ -76,7 +76,7 @@
   </section>
 
   <!-- 1 · The sanctum -->
-  <section class="ch" id="blessings" aria-labelledby="invTitle">
+  <section class="ch" id="blessings" data-stop="1" aria-labelledby="invTitle">
     <div class="copy">
       <p class="eyebrow" id="invTitle" data-i18n="invEyebrow">ಮಂಗಳಾಚರಣೆ</p>
       <p class="prasanna" data-i18n="prasanna1">॥ ಶ್ರೀ ಲಕ್ಷ್ಮೀ ವೆಂಕಟೇಶ್ವರ ಸ್ವಾಮಿ ಪ್ರಸನ್ನ ॥</p>
@@ -89,7 +89,7 @@
   </section>
 
   <!-- 2 · Bride and groom -->
-  <section class="ch" id="couple" aria-labelledby="coupleTitle">
+  <section class="ch" id="couple" data-stop="2" aria-labelledby="coupleTitle">
     <div class="copy">
       <p class="eyebrow" data-i18n="coupleEyebrow">ವರ ಮತ್ತು ವಧು</p>
       <h2 id="coupleTitle" data-i18n="coupleTitle">ಎರಡು ಮನೆತನಗಳ ಶುಭ ಸಂಗಮ</h2>
@@ -107,7 +107,7 @@
   </section>
 
   <!-- 3 · Two hearts become one -->
-  <section class="ch" id="union" aria-labelledby="unionTitle">
+  <section class="ch" id="union" data-stop="3" aria-labelledby="unionTitle">
     <div class="copy">
       <p class="eyebrow" data-i18n="unionEyebrow">ದೈವ ಸಂಕಲ್ಪ</p>
       <h2 id="unionTitle" class="gold-text" data-i18n="unionTitle">ಎರಡು ಜೀವ, ಒಂದು ಪಯಣ</h2>
@@ -117,7 +117,7 @@
   </section>
 
   <!-- 4 · Noon: the muhurtham -->
-  <section class="ch" id="muhurtham" aria-labelledby="muTitle">
+  <section class="ch" id="muhurtham" data-stop="4" aria-labelledby="muTitle">
     <div class="copy">
       <p class="eyebrow" data-i18n="muEyebrow">ಶುಭ ಮುಹೂರ್ತ</p>
       <h2 id="muTitle" data-i18n="muTitle">ಅಭಿಜಿತ್ ಲಗ್ನ</h2>
@@ -143,7 +143,7 @@
   </section>
 
   <!-- 5 · The mantapa -->
-  <section class="ch" id="venue" aria-labelledby="venueTitle">
+  <section class="ch" id="venue" data-stop="5" aria-labelledby="venueTitle">
     <div class="copy">
       <p class="eyebrow" data-i18n="veEyebrow">ವಿವಾಹ ಸ್ಥಳ</p>
       <h2 id="venueTitle" class="gold-text" data-i18n="veName">ನ್ಯೂಜಯತೀರ್ಥ
@@ -155,20 +155,8 @@
     </div>
   </section>
 
-  <!-- 6 · Families, at dusk -->
-  <section class="ch" id="families" aria-labelledby="familyTitle">
-    <div class="copy">
-      <p class="eyebrow" data-i18n="faEyebrow">ತಮ್ಮ ಆಗಮನಾಭಿಲಾಷಿಗಳು</p>
-      <h2 id="familyTitle" class="gold-text" data-i18n="faTitle">ಕುಲಕರ್ಣಿ ಪರಿವಾರ</h2>
-      <p class="host" data-i18n="host1">ಶ್ರೀಮತಿ ವಿಮಲಾ ಬಾಯಿ ಮತ್ತು ಶ್ರೀ ಪ್ರಭಾಕರ ಕೆ. ಕುಲಕರ್ಣಿ, ವಕೀಲರು</p>
-      <p class="host" data-i18n="host2">ಶ್ರೀಮತಿ ಸರೋಜಿನಿ ಮತ್ತು ಶ್ರೀ ಸುಧೀಂದ್ರ ಕೆ. ಕುಲಕರ್ಣಿ</p>
-      <hr class="rule">
-      <p class="addr" data-i18n="hostAddr">ನಂ. 42, 1ನೇ ‘ಎ’ ಅಡ್ಡರಸ್ತೆ, ಮುನೇಶ್ವರ ಬಡಾವಣೆ, ಅಯ್ಯಪ್ಪನಗರ, ಕೆ.ಆರ್. ಪುರಂ, ಬೆಂಗಳೂರು – 560036</p>
-    </div>
-  </section>
-
-  <!-- 7 · Night of lanterns -->
-  <section class="ch" id="finale" aria-labelledby="finalTitle">
+  <!-- 6 · Night of lanterns (stop 7 of the 3D day: the sky passes through dusk on the way) -->
+  <section class="ch" id="finale" data-stop="7" aria-labelledby="finalTitle">
     <div class="copy">
       <p class="eyebrow" data-i18n="fiEyebrow">ಮಂಗಳಾರತಿ</p>
       <p class="verse" data-i18n="fiVerse">ಲಕ್ಷ್ಮೀ ನಾರಾಯಣರ ಚರಣಕ್ಕೆ ಶರಣೆಂಬೆ ।

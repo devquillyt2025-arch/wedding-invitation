@@ -15,14 +15,33 @@
   let lang = 'kn';
   try { lang = localStorage.getItem('invite-lang') === 'en' ? 'en' : 'kn'; } catch {}
 
-  /* ── story time: 0 … 7 while reading, -1 behind the curtain ── */
-  let anchors = [], holds = [], frames = [], opened = false, time = -1;
+  /* ── story time ──
+     `time` counts chapters (0 = first, fractions while travelling between two).
+     `stage` is the same moment on the 3D day, which has stops 0 … 7 (-1 behind the curtain).
+     Each chapter names its stop in data-stop, so a chapter can be left out without the sky skipping a stop. */
+  const stops = sections.map((s, i) => +s.dataset.stop || i);
+  let anchors = [], holds = [], frames = [], opened = false, time = -1, stage = -1;
+
+  const stageAt = t => {
+    if (t <= 0) return t;
+    const i = Math.min(Math.floor(t), stops.length - 1), next = stops[Math.min(i + 1, stops.length - 1)];
+    return stops[i] + (next - stops[i]) * (t - i);
+  };
 
   function measure() {
     anchors = sections.map(s => s.offsetTop);
     holds = sections.map((s, i) => anchors[i] + Math.max(0, s.offsetHeight - innerHeight));
-    /* how much of the screen each chapter's text leaves free above it, for the camera to frame into */
-    frames = sections.map(s => clamp(s.querySelector('.copy').offsetTop / innerHeight + .045, .36, .62));
+    /* how much of the screen each chapter's text leaves free above it, for the camera to frame into;
+       indexed by stop, and a stop without a chapter borrows from its neighbours */
+    frames = [];
+    sections.forEach((s, i) => { frames[stops[i]] = clamp(s.querySelector('.copy').offsetTop / innerHeight + .045, .36, .62); });
+    for (let k = 0; k < Math.max(...stops); k++) {
+      if (frames[k] !== undefined) continue;
+      let a = k - 1, b = k + 1;
+      while (frames[a] === undefined) a--;
+      while (frames[b] === undefined) b++;
+      frames[k] = (frames[a] + frames[b]) / 2;
+    }
     onScroll();
   }
   function timeAt(y) {
@@ -45,9 +64,10 @@
   }
   function onScroll() {
     time = opened ? timeAt(scrollY) : -1;
-    document.body.dataset.ch = String(Math.round(time));
-    drawSun(time);
-    world()?.setTime(time);
+    stage = stageAt(time);
+    document.body.dataset.ch = String(Math.round(stage));
+    drawSun(stage);
+    world()?.setTime(stage);
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', measure);
@@ -246,7 +266,7 @@
   });
   let drag = null;
   story.addEventListener('pointerdown', e => {
-    if (e.target.closest(interactive) || !e.target.closest('#venue, #families')) return;
+    if (e.target.closest(interactive) || !e.target.closest('#venue')) return;
     drag = { x: e.clientX };
     root.classList.add('dragging');
   });
@@ -289,7 +309,8 @@
     if (from >= sections.length) { scrollTo(0, 0); from = 1; }
     const steps = [{ wait: 1200 }];
     for (let i = from; i < sections.length; i++) {
-      steps.push({ to: anchors[i], ms: 3600 }, { wait: i === 3 ? 6500 : 4200 });
+      // a longer stretch of scrolling (the dusk before the finale) gets proportionally longer
+      steps.push({ to: anchors[i], ms: Math.round(3600 * Math.max(1, (anchors[i] - anchors[i - 1]) / (innerHeight * 1.85))) }, { wait: i === 3 ? 6500 : 4200 });
       if (holds[i] - anchors[i] > 30) steps.push({ to: holds[i], ms: Math.max(1500, (holds[i] - anchors[i]) * 16), linear: true }, { wait: 1800 });
     }
     tour = { steps, at: 0, began: null, origin: 0, frame: 0 };
@@ -355,7 +376,7 @@
   if ('ResizeObserver' in window) new ResizeObserver(() => measure()).observe(story);
 
   window.Story = {
-    get time() { return time; },
+    get time() { return stage; },
     get frames() { return frames; },
     get opened() { return opened; }
   };

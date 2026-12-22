@@ -68,11 +68,6 @@ const I18N = {
     mapsBtn: 'ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ',
     dragHint: '⟷ ಮಂಟಪವನ್ನು ಎಳೆದು ತಿರುಗಿಸಿ',
 
-    faEyebrow: 'ತಮ್ಮ ಆಗಮನಾಭಿಲಾಷಿಗಳು',
-    faTitle: 'ಕುಲಕರ್ಣಿ ಪರಿವಾರ',
-    host1: 'ಶ್ರೀಮತಿ ವಿಮಲಾ ಬಾಯಿ ಮತ್ತು ಶ್ರೀ ಪ್ರಭಾಕರ ಕೆ. ಕುಲಕರ್ಣಿ, ವಕೀಲರು',
-    host2: 'ಶ್ರೀಮತಿ ಸರೋಜಿನಿ ಮತ್ತು ಶ್ರೀ ಸುಧೀಂದ್ರ ಕೆ. ಕುಲಕರ್ಣಿ',
-    hostAddr: 'ನಂ. 42, 1ನೇ ‘ಎ’ ಅಡ್ಡರಸ್ತೆ, ಮುನೇಶ್ವರ ಬಡಾವಣೆ, ಅಯ್ಯಪ್ಪನಗರ, ಕೆ.ಆರ್. ಪುರಂ, ಬೆಂಗಳೂರು – 560036',
 
     fiEyebrow: 'ಮಂಗಳಾರತಿ',
     fiVerse: 'ಲಕ್ಷ್ಮೀ ನಾರಾಯಣರ ಚರಣಕ್ಕೆ ಶರಣೆಂಬೆ ।\nಪಕ್ಷಿವಾಹನ್ನಗೆರಗುವೆ ॥\nಪಕ್ಷಿವಾಹನ್ನಗೆರಗುವೆ ಅನುದಿನ\nರಕ್ಷಿಸಲಿ ನಮ್ಮ ವಧುವರರ',
@@ -150,11 +145,6 @@ const I18N = {
     mapsBtn: 'Open in Google Maps',
     dragHint: '⟷ Drag to look around the mantapa',
 
-    faEyebrow: 'Awaiting your arrival',
-    faTitle: 'The Kulkarni family',
-    host1: 'Smt. Vimala Bai and Sri Prabhakar K. Kulkarni, Advocate',
-    host2: 'Smt. Sarojini and Sri Sudhindra K. Kulkarni',
-    hostAddr: 'No. 42, 1st ‘A’ Cross, Muneshwara Layout, Ayyappa Nagar, K.R. Puram, Bengaluru – 560036',
 
     fiEyebrow: 'A blessing',
     fiVerse: 'Lakṣmī Nārāyaṇara caraṇakke śaraṇembe\nPakṣivāhannageraguve\nPakṣivāhannageraguve anudina\nrakṣisali namma vadhuvarara',
